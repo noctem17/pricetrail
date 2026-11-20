@@ -1,0 +1,29 @@
+{
+  "database_path": "data/pricetrail.db",
+  "captures_dir": "data/captures",
+  "output_dir": "data/output",
+  "scheduler": {
+    "enabled": true,
+    "interval_minutes": 360,
+    "run_on_start": false
+  },
+  "scraping": {
+    "timeout_seconds": 20,
+    "max_workers": 6,
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+  },
+  "alerts": {
+    "new_low_min_drop_percent": 1.0,
+    "price_hike_percent": 10.0,
+    "inflated_discount_gap_percent": 15.0,
+    "history_window_days": 30
+  },
+  "notifications": {
+    "console": true,
+    "telegram": {
+      "enabled": false,
+      "token_env": "PRICETRAIL_TELEGRAM_TOKEN",
+      "chat_id_env": "PRICETRAIL_TELEGRAM_CHAT_ID"
+    }
+  }
+}

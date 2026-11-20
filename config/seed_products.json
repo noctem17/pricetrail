@@ -1,0 +1,21 @@
+{
+  "stores": [
+    {"name": "Olímpica", "slug": "olimpica", "base_url": "https://www.olimpica.com", "source_type": "vtex"},
+    {"name": "Panamericana", "slug": "panamericana", "base_url": "https://www.panamericana.com.co", "source_type": "vtex"},
+    {"name": "Tiendas Jumbo", "slug": "jumbo", "base_url": "https://www.tiendasjumbo.co", "source_type": "vtex"}
+  ],
+  "products": [
+    {"name": "Televisor Hyundai 43\" FHD Roku HYLED4325", "brand": "Hyundai", "category": "Televisores", "ean": "7707138006982", "target_price": 750000},
+    {"name": "Televisor Hyundai 43\" QLED Google TV HYLED4326", "brand": "Hyundai", "category": "Televisores", "ean": "7707138077883", "target_price": 820000},
+    {"name": "Televisor Hyundai 50\" 4K Roku HYLED5023", "brand": "Hyundai", "category": "Televisores", "ean": "7707138056802", "target_price": 1000000},
+    {"name": "Televisor Hyundai 65\" QLED 4K Roku HYLED6516", "brand": "Hyundai", "category": "Televisores", "ean": "7707138097317", "target_price": 1800000},
+    {"name": "Televisor LG 43\" FHD 43LM6370PDB", "brand": "LG", "category": "Televisores", "ean": "8806091263537", "target_price": 850000},
+    {"name": "Televisor LG 65\" NanoCell 4K 65NU85", "brand": "LG", "category": "Televisores", "ean": "8806096701201", "target_price": 2200000},
+    {"name": "Televisor Caixun 55\" QLED Google TV C55KAUGQ", "brand": "Caixun", "category": "Televisores", "ean": "7709562439213", "target_price": 1250000},
+    {"name": "Celular ZTE Blade A35E 64GB", "brand": "ZTE", "category": "Celulares", "ean": "6902176131578", "target_price": 280000},
+    {"name": "Audífonos JBL Tune Buds 2 Negro", "brand": "JBL", "category": "Audio", "ean": "1200130016295", "target_price": 260000},
+    {"name": "Audífonos JBL Soundgear Clips Negro", "brand": "JBL", "category": "Audio", "ean": "1200130027949", "target_price": 350000},
+    {"name": "Audífonos JBL Sense Pro Negro", "brand": "JBL", "category": "Audio", "ean": "1200130027697", "target_price": 450000},
+    {"name": "Freidora de aire Oster 3.8 L", "brand": "Oster", "category": "Electrodomésticos", "ean": "53891178068", "target_price": 160000}
+  ]
+}
