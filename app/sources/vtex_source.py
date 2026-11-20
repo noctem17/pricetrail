@@ -5,6 +5,8 @@ Olímpica, Panamericana y Tiendas Jumbo exponen el catálogo público de VTEX
 actual (``Price``) y el precio "antes" anunciado (``ListPrice``).
 """
 
+import time
+
 import requests
 
 from app.sources.base import ListingRef, PriceQuote, PriceSource, PriceSourceError
@@ -40,11 +42,14 @@ class VtexSource(PriceSource):
         quotes = [self._to_quote(product) for product in products]
         return [quote for quote in quotes if quote is not None]
 
-    def _request(self, params: dict) -> list:
+    def _request(self, params: dict, retries: int = 2) -> list:
         try:
             response = requests.get(
                 self.base_url + SEARCH_PATH, params=params, headers=self.headers, timeout=self.timeout
             )
+            if response.status_code >= 500 and retries > 0:
+                time.sleep(1.5)  # error temporal del servidor de la tienda: reintentar
+                return self._request(params, retries - 1)
             response.raise_for_status()
             data = response.json()
         except requests.RequestException as error:

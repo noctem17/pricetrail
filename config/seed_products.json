@@ -2,7 +2,7 @@
   "stores": [
     {"name": "Olímpica", "slug": "olimpica", "base_url": "https://www.olimpica.com", "source_type": "vtex"},
     {"name": "Panamericana", "slug": "panamericana", "base_url": "https://www.panamericana.com.co", "source_type": "vtex"},
-    {"name": "Tiendas Jumbo", "slug": "jumbo", "base_url": "https://www.tiendasjumbo.co", "source_type": "vtex"}
+    {"name": "Tiendas Jumbo", "slug": "jumbo", "base_url": "https://www.jumbocolombia.com", "source_type": "vtex"}
   ],
   "products": [
     {"name": "Televisor Hyundai 43\" FHD Roku HYLED4325", "brand": "Hyundai", "category": "Televisores", "ean": "7707138006982", "target_price": 750000},

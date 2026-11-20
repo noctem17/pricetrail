@@ -14,6 +14,7 @@ class ListingRef:
 
     listing_id: int
     store_slug: str
+    source_type: str
     base_url: str
     ean: str | None = None
     url: str | None = None
