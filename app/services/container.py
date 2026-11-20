@@ -5,6 +5,8 @@ from app.repositories import AlertRepository
 from app.services.alert_service import AlertService
 from app.services.discount_analyzer import DiscountAnalyzer
 from app.services.import_export_service import ImportExportService
+from app.services.product_service import ProductService
+from app.services.report_service import ReportService
 from app.services.tracker_service import TrackerService
 from app.settings import Settings
 from app.sources import SourceFactory
@@ -40,3 +42,9 @@ class ServiceContainer:
 
     def import_export(self) -> ImportExportService:
         return ImportExportService()
+
+    def products(self) -> ProductService:
+        return ProductService()
+
+    def reports(self) -> ReportService:
+        return ReportService(self.analyzer)

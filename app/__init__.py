@@ -48,6 +48,23 @@ def create_app(settings: Settings | None = None, testing: bool = False) -> Flask
     db.init_app(app)
 
     from app import models  # noqa: F401  (registra los modelos)
+    from app.controllers import register_controllers
+    from app.services.container import ServiceContainer
+    from app.services.formatting import cop
+    from app.services.scheduler import PriceScheduler
+
+    container = ServiceContainer(settings)
+    scheduler = PriceScheduler(
+        app,
+        capture_job=lambda: container.tracker().capture_all(),
+        interval_minutes=settings.get("scheduler.interval_minutes", 360),
+        run_on_start=settings.get("scheduler.run_on_start", False),
+    )
+    app.extensions["pricetrail_container"] = container
+    app.extensions["pricetrail_scheduler"] = scheduler
+    app.jinja_env.filters["cop"] = cop
+
+    register_controllers(app)
 
     with app.app_context():
         db.create_all()

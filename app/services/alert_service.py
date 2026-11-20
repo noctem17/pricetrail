@@ -62,9 +62,10 @@ class NewLowRule(AlertRule):
     kind = AlertKind.NEW_LOW
 
     def evaluate(self, ctx):
-        if not ctx.previous:
+        previous = [record for record in ctx.previous if record.available]
+        if not ctx.record.available or not previous:
             return None
-        previous_min = min(record.price for record in ctx.previous)
+        previous_min = min(record.price for record in previous)
         min_drop = ctx.thresholds.get("new_low_min_drop_percent", 1.0) / 100
         if ctx.record.price >= previous_min * (1 - min_drop):
             return None

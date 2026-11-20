@@ -14,6 +14,10 @@ class AlertRepository(BaseRepository[Alert]):
             query = query.where(Alert.read.is_(False))
         return list(self.session.scalars(query))
 
+    def for_product(self, product_id: int, limit: int = 10) -> list[Alert]:
+        query = db.select(Alert).where(Alert.product_id == product_id).order_by(Alert.created_at.desc()).limit(limit)
+        return list(self.session.scalars(query))
+
     def unread_count(self) -> int:
         return self.session.scalar(db.select(db.func.count(Alert.id)).where(Alert.read.is_(False)))
 

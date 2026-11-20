@@ -52,18 +52,9 @@ def export(container: ServiceContainer, settings: Settings) -> None:
     print("Catálogo:", service.export_catalog(output / f"catalog_{stamp}.json"))
 
 
-def run_server(app, container: ServiceContainer, settings: Settings) -> None:
-    from app.services.scheduler import PriceScheduler
-
-    scheduler = PriceScheduler(
-        app,
-        capture_job=lambda: container.tracker().capture_all(),
-        interval_minutes=settings.get("scheduler.interval_minutes", 360),
-        run_on_start=settings.get("scheduler.run_on_start", False),
-    )
-    app.extensions["pricetrail_scheduler"] = scheduler
+def run_server(app, settings: Settings) -> None:
     if settings.get("scheduler.enabled", True):
-        scheduler.start()
+        app.extensions["pricetrail_scheduler"].start()
     # use_reloader=False: el recargador de Flask lanzaría el planificador dos veces.
     app.run(host="127.0.0.1", port=5000, debug=False, use_reloader=False)
 
@@ -83,11 +74,10 @@ def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     settings = Settings()
     app = create_app(settings)
-    container = ServiceContainer(settings)
-    app.extensions["pricetrail_container"] = container
+    container: ServiceContainer = app.extensions["pricetrail_container"]
 
     if args.command == "run":
-        run_server(app, container, settings)
+        run_server(app, settings)
         return 0
 
     with app.app_context():
