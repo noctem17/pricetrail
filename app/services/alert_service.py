@@ -1,0 +1,144 @@
+"""Motor de reglas que genera alertas a partir de cada nuevo precio registrado."""
+
+from abc import ABC, abstractmethod
+from dataclasses import dataclass, field
+from datetime import datetime, timedelta
+
+from app.models import Alert, AlertKind, Listing, PriceRecord
+from app.notifiers import NotificationCenter
+from app.repositories import AlertRepository
+from app.services.discount_analyzer import DiscountAnalyzer
+from app.services.formatting import cop
+
+
+@dataclass
+class AlertContext:
+    """Información que necesitan las reglas para decidir si generan una alerta."""
+
+    listing: Listing
+    record: PriceRecord
+    previous: list[PriceRecord]
+    observed_prices: list[float]
+    alerts: AlertRepository
+    analyzer: DiscountAnalyzer
+    thresholds: dict = field(default_factory=dict)
+
+    @property
+    def product(self):
+        return self.listing.product
+
+    @property
+    def store_name(self) -> str:
+        return self.listing.store.name
+
+
+class AlertRule(ABC):
+    """Regla independiente que evalúa un precio y opcionalmente crea una alerta."""
+
+    kind: str
+
+    @abstractmethod
+    def evaluate(self, ctx: AlertContext) -> str | None:
+        """Retorna el mensaje de la alerta, o ``None`` si la regla no aplica."""
+
+
+class TargetReachedRule(AlertRule):
+    kind = AlertKind.TARGET_REACHED
+
+    def evaluate(self, ctx):
+        target = ctx.product.target_price
+        if not target or not ctx.record.available or ctx.record.price > target:
+            return None
+        was_above = not ctx.previous or ctx.previous[-1].price > target
+        if not was_above and ctx.alerts.last_for(ctx.listing.id, self.kind):
+            return None
+        return (
+            f"{ctx.product.name} está a {cop(ctx.record.price)} en {ctx.store_name}, "
+            f"por debajo de tu objetivo de {cop(target)}."
+        )
+
+
+class NewLowRule(AlertRule):
+    kind = AlertKind.NEW_LOW
+
+    def evaluate(self, ctx):
+        if not ctx.previous:
+            return None
+        previous_min = min(record.price for record in ctx.previous)
+        min_drop = ctx.thresholds.get("new_low_min_drop_percent", 1.0) / 100
+        if ctx.record.price >= previous_min * (1 - min_drop):
+            return None
+        return (
+            f"{ctx.product.name} marcó su precio más bajo en {ctx.store_name}: "
+            f"{cop(ctx.record.price)} (antes el mínimo era {cop(previous_min)})."
+        )
+
+
+class PriceHikeRule(AlertRule):
+    kind = AlertKind.PRICE_HIKE
+
+    def evaluate(self, ctx):
+        if not ctx.previous:
+            return None
+        last = ctx.previous[-1].price
+        hike = ctx.thresholds.get("price_hike_percent", 10.0)
+        increase = (ctx.record.price / last - 1) * 100
+        if increase < hike:
+            return None
+        return (
+            f"{ctx.product.name} subió {increase:.0f}% en {ctx.store_name}: "
+            f"de {cop(last)} a {cop(ctx.record.price)}. Ojo con los descuentos que anuncien después."
+        )
+
+
+class InflatedDiscountRule(AlertRule):
+    kind = AlertKind.INFLATED_DISCOUNT
+
+    def evaluate(self, ctx):
+        report = ctx.analyzer.analyze(ctx.record.price, ctx.record.list_price, ctx.observed_prices)
+        if not report.is_inflated:
+            return None
+        last = ctx.alerts.last_for(ctx.listing.id, self.kind)
+        if last and last.created_at > datetime.now() - timedelta(hours=20):
+            return None
+        return (
+            f"{ctx.store_name} anuncia {ctx.product.name} con {report.announced_percent:.0f}% de descuento "
+            f"(antes {cop(report.list_price)}), pero el precio más alto registrado es "
+            f"{cop(report.reference_price)}. El descuento real es {report.real_percent:.0f}%."
+        )
+
+
+DEFAULT_RULES: tuple[AlertRule, ...] = (TargetReachedRule(), NewLowRule(), PriceHikeRule(), InflatedDiscountRule())
+
+
+class AlertService:
+    """Evalúa las reglas sobre cada nuevo registro, guarda las alertas y las notifica."""
+
+    def __init__(
+        self,
+        alerts: AlertRepository,
+        notifications: NotificationCenter,
+        analyzer: DiscountAnalyzer,
+        thresholds: dict | None = None,
+        rules: tuple[AlertRule, ...] = DEFAULT_RULES,
+    ):
+        self.alerts = alerts
+        self.notifications = notifications
+        self.analyzer = analyzer
+        self.thresholds = thresholds or {}
+        self.rules = rules
+
+    def evaluate(self, listing: Listing, record: PriceRecord, previous: list[PriceRecord], observed_prices: list[float]) -> list[Alert]:
+        ctx = AlertContext(listing, record, previous, observed_prices, self.alerts, self.analyzer, self.thresholds)
+        created = []
+        for rule in self.rules:
+            message = rule.evaluate(ctx)
+            if message:
+                alert = Alert(product=listing.product, listing=listing, kind=rule.kind, message=message, price=record.price)
+                self.alerts.add(alert)
+                created.append(alert)
+        return created
+
+    def notify(self, alerts: list[Alert]) -> None:
+        for alert in alerts:
+            self.notifications.publish(alert.label, alert.message)
