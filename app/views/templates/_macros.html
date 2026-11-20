@@ -1,0 +1,16 @@
+{% macro verdict_tag(report) -%}
+  {%- if report is none or report.announced_percent == 0 -%}
+    <span class="tag tag--neutral">Sin descuento</span>
+  {%- elif report.is_inflated -%}
+    <span class="tag tag--critical">⚠ Inflado</span>
+  {%- elif report.reference_price is none -%}
+    <span class="tag tag--neutral">Sin historial</span>
+  {%- else -%}
+    <span class="tag tag--good">✓ Coherente</span>
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro alert_icon(kind) -%}
+  {%- set icons = {'target_reached': '🎯', 'new_low': '📉', 'inflated_discount': '⚠', 'price_hike': '📈'} -%}
+  <span class="alert-icon alert-icon--{{ kind }}" aria-hidden="true">{{ icons.get(kind, '🔔') }}</span>
+{%- endmacro %}

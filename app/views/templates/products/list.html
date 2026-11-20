@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Productos{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Productos seguidos</h1>
+    <p class="muted">{{ summaries|length }} producto(s)</p>
+  </div>
+  <a class="btn btn--primary" href="{{ url_for('products.create_product') }}">+ Seguir producto</a>
+</section>
+
+<form class="filters" method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="Buscar por nombre o marca">
+  <select name="category">
+    <option value="">Todas las categorías</option>
+    {% for item in categories %}
+    <option value="{{ item }}" {{ 'selected' if item == category }}>{{ item }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn">Filtrar</button>
+</form>
+
+<div class="cards">
+  {% for summary in summaries %}
+  <a class="product-card" href="{{ url_for('products.detail', product_id=summary.product.id) }}">
+    <span class="muted small">{{ summary.product.brand or '' }} · {{ summary.product.category or 'Sin categoría' }}</span>
+    <strong class="product-card__name">{{ summary.product.name }}</strong>
+    <span class="product-card__price">{{ summary.best.record.price|cop if summary.best else 'Sin precio' }}</span>
+    <span class="muted small">
+      {% if summary.best %}en {{ summary.best.store_name }} · {{ summary.offers|length }} tienda(s){% else %}Sin capturas todavía{% endif %}
+    </span>
+    {% if summary.target_reached %}<span class="tag tag--good">🎯 Objetivo alcanzado</span>{% endif %}
+  </a>
+  {% else %}
+  <p class="empty">No hay productos que coincidan.</p>
+  {% endfor %}
+</div>
+{% endblock %}

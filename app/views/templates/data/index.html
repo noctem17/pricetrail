@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Datos{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Importar y exportar</h1>
+    <p class="muted">Respaldos del historial en CSV y del catálogo en JSON.</p>
+  </div>
+</section>
+
+<div class="grid-2">
+  <section class="card">
+    <h2>Exportar</h2>
+    <p class="muted small">Los archivos también se guardan en <code>data/output/</code>.</p>
+    <div class="stack">
+      <a class="btn" href="{{ url_for('data.export_history') }}">⬇ Historial de precios (CSV)</a>
+      <a class="btn" href="{{ url_for('data.export_catalog') }}">⬇ Tiendas y productos (JSON)</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Importar precios desde CSV</h2>
+    <form method="post" action="{{ url_for('data.import_csv') }}" enctype="multipart/form-data" class="stack">
+      <input type="file" name="file" accept=".csv" required>
+      <button class="btn btn--primary">Importar</button>
+    </form>
+    <p class="muted small">Columnas esperadas (con encabezado):</p>
+    <pre class="code">captured_at,store,ean,product,price,list_price,available
+2026-11-19T08:00:00,olimpica,7707138006982,Televisor Hyundai 43",826443,1449900,1</pre>
+    <p class="muted small">Tiendas válidas: <code>olimpica</code>, <code>panamericana</code>, <code>jumbo</code>. Los registros repetidos se ignoran.</p>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Editar producto' if product else 'Nuevo producto' }}{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>{{ 'Editar producto' if product else 'Seguir un producto nuevo' }}</h1>
+    <p class="muted">Con el código EAN (el código de barras) PriceTrail busca el producto automáticamente en las tiendas.</p>
+  </div>
+</section>
+
+<form class="card form" method="post">
+  {% macro field(name, label, type='text', hint='', placeholder='') %}
+  <label class="field {{ 'field--error' if errors.get(name) }}">
+    <span>{{ label }}</span>
+    <input type="{{ type }}" name="{{ name }}" value="{{ form.get(name, '') }}" placeholder="{{ placeholder }}">
+    {% if errors.get(name) %}<small class="error">{{ errors[name] }}</small>{% elif hint %}<small class="muted">{{ hint }}</small>{% endif %}
+  </label>
+  {% endmacro %}
+
+  {{ field('name', 'Nombre *', placeholder='Televisor Hyundai 43" FHD') }}
+  <div class="form__row">
+    {{ field('brand', 'Marca', placeholder='Hyundai') }}
+    {{ field('category', 'Categoría', placeholder='Televisores') }}
+  </div>
+  <div class="form__row">
+    {{ field('ean', 'Código EAN', hint='13 dígitos. Aparece en la ficha técnica del producto.', placeholder='7707138006982') }}
+    {{ field('target_price', 'Precio objetivo (COP)', hint='Te avisamos cuando el precio baje de este valor.', placeholder='750000') }}
+  </div>
+
+  <fieldset class="fieldset">
+    <legend>URLs por tienda (opcional)</legend>
+    <p class="muted small">Si el producto no tiene EAN, pega la URL de la página del producto.</p>
+    {% for store in stores %}
+      {{ field('url_' ~ store.id, store.name, type='url', placeholder=store.base_url ~ '/…') }}
+    {% endfor %}
+  </fieldset>
+
+  <div class="form__actions">
+    <a class="btn btn--ghost" href="{{ url_for('products.detail', product_id=product.id) if product else url_for('products.list_products') }}">Cancelar</a>
+    <button class="btn btn--primary">{{ 'Guardar cambios' if product else 'Crear y buscar en tiendas' }}</button>
+  </div>
+</form>
+{% endblock %}

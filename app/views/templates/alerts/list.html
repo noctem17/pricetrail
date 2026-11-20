@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "_macros.html" import alert_icon %}
+{% block title %}Alertas{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Alertas</h1>
+    <p class="muted">Se generan en cada captura cuando un precio alcanza tu objetivo, marca un mínimo, sube de golpe o la tienda anuncia un descuento inflado.</p>
+  </div>
+  <form method="post" action="{{ url_for('alerts.mark_all_read') }}"><button class="btn btn--ghost">Marcar todas como leídas</button></form>
+</section>
+
+<form class="filters" method="get">
+  <select name="kind">
+    <option value="">Todos los tipos</option>
+    {% for value, label in kinds.items() %}
+    <option value="{{ value }}" {{ 'selected' if value == kind }}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <label class="checkbox"><input type="checkbox" name="unread" value="1" {{ 'checked' if only_unread }}> Solo sin leer</label>
+  <button class="btn">Filtrar</button>
+</form>
+
+<section class="card">
+  {% if alerts %}
+  <ul class="list">
+    {% for alert in alerts %}
+    <li class="list__item list__item--top {{ 'list__item--unread' if not alert.read }}">
+      {{ alert_icon(alert.kind) }}
+      <div class="grow">
+        <strong>{{ alert.label }}</strong> · <a href="{{ url_for('products.detail', product_id=alert.product_id) }}">{{ alert.product.name }}</a>
+        <div class="small">{{ alert.message }}</div>
+        <div class="muted small">{{ alert.created_at.strftime('%d/%m/%Y %H:%M') }}</div>
+      </div>
+      <form method="post" action="{{ url_for('alerts.delete_alert', alert_id=alert.id) }}">
+        <button class="btn btn--icon" title="Eliminar alerta" aria-label="Eliminar alerta">✕</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">No hay alertas con estos filtros.</p>
+  {% endif %}
+</section>
+{% endblock %}

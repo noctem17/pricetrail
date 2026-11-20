@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% from "_macros.html" import verdict_tag, alert_icon %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <span class="muted small">{{ product.brand or '' }} · {{ product.category or 'Sin categoría' }}{% if product.ean %} · EAN {{ product.ean }}{% endif %}</span>
+    <h1>{{ product.name }}</h1>
+  </div>
+  <div class="actions">
+    <form method="post" action="{{ url_for('products.discover', product_id=product.id) }}"><button class="btn btn--ghost">Buscar en más tiendas</button></form>
+    <a class="btn btn--ghost" href="{{ url_for('products.edit_product', product_id=product.id) }}">Editar</a>
+    <form method="post" action="{{ url_for('products.delete_product', product_id=product.id) }}" onsubmit="return confirm('¿Eliminar este producto y todo su historial?')">
+      <button class="btn btn--danger">Eliminar</button>
+    </form>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <span class="stat__label">Mejor precio hoy</span>
+    <span class="stat__value">{{ summary.best.record.price|cop if summary.best else '—' }}</span>
+    <span class="muted small">{{ summary.best.store_name if summary.best else '' }}</span>
+  </div>
+  <div class="stat">
+    <span class="stat__label">Mínimo histórico</span>
+    <span class="stat__value">{{ summary.historic_min|cop }}</span>
+  </div>
+  <div class="stat">
+    <span class="stat__label">Precio objetivo</span>
+    <span class="stat__value">{{ product.target_price|cop }}</span>
+    {% if summary.target_reached %}<span class="tag tag--good">🎯 Alcanzado</span>{% endif %}
+  </div>
+  <div class="stat">
+    <span class="stat__label">Cambio desde la 1.ª captura</span>
+    <span class="stat__value">{{ '%+.1f'|format(summary.change_percent) }}%</span>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card__head">
+    <h2>Evolución del precio</h2>
+    <form class="filters filters--inline" method="get">
+      <label>Desde <input type="date" name="start" value="{{ start }}"></label>
+      <label>Hasta <input type="date" name="end" value="{{ end }}"></label>
+      <button class="btn">Aplicar</button>
+      {% if start or end %}<a class="small" href="{{ url_for('products.detail', product_id=product.id) }}">Quitar filtro</a>{% endif %}
+    </form>
+  </div>
+  <div class="chart-box">
+    <canvas id="price-chart" data-url="{{ url_for('api.product_history', product_id=product.id, start=start or None, end=end or None) }}" aria-label="Gráfica de precio contra tiempo por tienda" role="img"></canvas>
+  </div>
+  <p class="muted small">Líneas de color: precio en cada tienda. Línea punteada: precio objetivo. Línea discontinua: mínimo histórico.</p>
+</section>
+
+<section class="card">
+  <h2>Comparación entre tiendas</h2>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr><th>Tienda</th><th class="num">Precio actual</th><th class="num">"Antes" anunciado</th><th class="num">Descuento anunciado</th><th class="num">Descuento real</th><th>Veredicto</th><th class="num">Mínimo en la tienda</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for offer in summary.offers %}
+        <tr>
+          <td><strong>{{ offer.store_name }}</strong></td>
+          {% if offer.record %}
+          <td class="num">{{ offer.record.price|cop }}{% if not offer.record.available %} <span class="tag tag--neutral">Agotado</span>{% endif %}</td>
+          <td class="num">{{ offer.record.list_price|cop }}</td>
+          <td class="num">{{ '%.0f'|format(offer.discount.announced_percent) }}%</td>
+          <td class="num">{{ '%.0f'|format(offer.discount.real_percent) }}%</td>
+          <td>{{ verdict_tag(offer.discount) }}</td>
+          <td class="num">{{ offer.min_price|cop }}</td>
+          {% else %}
+          <td colspan="6" class="muted">Sin capturas todavía</td>
+          {% endif %}
+          <td>{% if offer.url %}<a href="{{ offer.url }}" target="_blank" rel="noopener">Ver en tienda ↗</a>{% endif %}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" class="empty">Este producto aún no está asociado a ninguna tienda.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="grid-2">
+  <section class="card">
+    <div class="card__head">
+      <h2>Historial ({{ records|length }} registros)</h2>
+      <a class="small" href="{{ url_for('data.export_history', product_id=product.id) }}">Exportar CSV</a>
+    </div>
+    <div class="table-wrap table-wrap--scroll">
+      <table class="table table--compact">
+        <thead><tr><th>Fecha</th><th>Tienda</th><th class="num">Precio</th><th class="num">"Antes"</th></tr></thead>
+        <tbody>
+          {% for record in records %}
+          <tr>
+            <td>{{ record.captured_at.strftime('%d/%m/%Y %H:%M') }}</td>
+            <td>{{ record.listing.store.name }}</td>
+            <td class="num">{{ record.price|cop }}</td>
+            <td class="num">{{ record.list_price|cop }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Alertas de este producto</h2>
+    {% if alerts %}
+    <ul class="list">
+      {% for alert in alerts %}
+      <li class="list__item list__item--top">
+        {{ alert_icon(alert.kind) }}
+        <div><strong>{{ alert.label }}</strong><div class="small">{{ alert.message }}</div><div class="muted small">{{ alert.created_at.strftime('%d/%m %H:%M') }}</div></div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="empty">Sin alertas.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/price_chart.js') }}"></script>
+{% endblock %}

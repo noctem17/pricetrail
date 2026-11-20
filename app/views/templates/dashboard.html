@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% from "_macros.html" import verdict_tag, alert_icon %}
+{% block title %}Tablero{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Tablero de precios</h1>
+    <p class="muted">Precios reales de Olímpica, Panamericana y Tiendas Jumbo, capturados periódicamente antes del Black Friday.</p>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <span class="stat__label">Productos seguidos</span>
+    <span class="stat__value">{{ summaries|length }}</span>
+  </div>
+  <div class="stat">
+    <span class="stat__label">Registros de precio</span>
+    <span class="stat__value">{{ records_count }}</span>
+  </div>
+  <div class="stat">
+    <span class="stat__label">Descuentos inflados hoy</span>
+    <span class="stat__value">{{ inflated_total }}</span>
+  </div>
+  <div class="stat">
+    <span class="stat__label">Próxima captura automática</span>
+    <span class="stat__value stat__value--sm">
+      {% if scheduler.running and scheduler.next_run %}{{ scheduler.next_run.strftime('%d/%m %H:%M') }}{% else %}Inactiva{% endif %}
+    </span>
+  </div>
+</section>
+
+<div class="grid-2">
+  <section class="card">
+    <h2>Descuentos que no son lo que parecen</h2>
+    <p class="muted small">El "antes" que anuncia la tienda comparado con el precio más alto registrado en cualquier tienda.</p>
+    {% if inflated %}
+    <ul class="list">
+      {% for summary, offer in inflated %}
+      <li class="list__item">
+        <div>
+          <a href="{{ url_for('products.detail', product_id=summary.product.id) }}">{{ summary.product.name }}</a>
+          <div class="muted small">{{ offer.store_name }} · antes {{ offer.discount.list_price|cop }} → hoy {{ offer.record.price|cop }}</div>
+        </div>
+        <div class="discount-pair">
+          <span class="strike">-{{ '%.0f'|format(offer.discount.announced_percent) }}%</span>
+          <strong>-{{ '%.0f'|format(offer.discount.real_percent) }}% real</strong>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">No se detectaron descuentos inflados.</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <div class="card__head">
+      <h2>Últimas alertas</h2>
+      <a class="small" href="{{ url_for('alerts.list_alerts') }}">Ver todas</a>
+    </div>
+    {% if recent_alerts %}
+    <ul class="list">
+      {% for alert in recent_alerts %}
+      <li class="list__item list__item--top">
+        {{ alert_icon(alert.kind) }}
+        <div>
+          <strong>{{ alert.label }}</strong>
+          <div class="small">{{ alert.message }}</div>
+          <div class="muted small">{{ alert.created_at.strftime('%d/%m %H:%M') }}</div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">Todavía no hay alertas.</p>
+    {% endif %}
+  </section>
+</div>
+
+<section class="card">
+  <div class="card__head">
+    <h2>Mejor precio actual por producto</h2>
+    <a class="btn btn--ghost" href="{{ url_for('products.create_product') }}">+ Seguir producto</a>
+  </div>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr><th>Producto</th><th>Mejor tienda</th><th class="num">Precio</th><th class="num">Diferencia entre tiendas</th><th class="num">Objetivo</th><th>Descuento anunciado</th></tr>
+      </thead>
+      <tbody>
+        {% for summary in summaries %}
+        <tr>
+          <td><a href="{{ url_for('products.detail', product_id=summary.product.id) }}">{{ summary.product.name }}</a><div class="muted small">{{ summary.product.category or '' }}</div></td>
+          <td>{{ summary.best.store_name if summary.best else '—' }}</td>
+          <td class="num">{{ summary.best.record.price|cop if summary.best else '—' }}</td>
+          <td class="num">{% if summary.spread_percent %}{{ '%.0f'|format(summary.spread_percent) }}%{% else %}—{% endif %}</td>
+          <td class="num">
+            {{ summary.product.target_price|cop }}
+            {% if summary.target_reached %}<span class="tag tag--good">🎯 Alcanzado</span>{% endif %}
+          </td>
+          <td>{{ verdict_tag(summary.best.discount if summary.best else none) }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="empty">Aún no hay productos. Ejecuta <code>python main.py seed</code> o agrega uno.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

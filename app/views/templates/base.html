@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}PriceTrail{% endblock %} · PriceTrail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="{{ url_for('dashboard.index') }}">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        PriceTrail
+      </a>
+      <nav class="nav">
+        {% set endpoint = request.endpoint or '' %}
+        <a href="{{ url_for('dashboard.index') }}" class="{{ 'active' if endpoint.startswith('dashboard') }}">Tablero</a>
+        <a href="{{ url_for('products.list_products') }}" class="{{ 'active' if endpoint.startswith('products') }}">Productos</a>
+        <a href="{{ url_for('alerts.list_alerts') }}" class="{{ 'active' if endpoint.startswith('alerts') }}">
+          Alertas{% if unread_alerts %} <span class="badge">{{ unread_alerts }}</span>{% endif %}
+        </a>
+        <a href="{{ url_for('data.index') }}" class="{{ 'active' if endpoint.startswith('data') }}">Datos</a>
+      </nav>
+      <form method="post" action="{{ url_for('dashboard.capture') }}">
+        <button class="btn btn--primary" {{ 'disabled' if capture_busy }}>
+          {{ 'Capturando…' if capture_busy else 'Actualizar precios' }}
+        </button>
+      </form>
+    </div>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash flash--{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">PriceTrail · Monitor de historial de precios</footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
