@@ -181,16 +181,17 @@ class TrackerService:
 
     # --------------------------------------------------------------- búsqueda
     def discover_listings(self, product: Product) -> list[Listing]:
-        """Busca el producto por EAN en todas las tiendas VTEX y crea sus ofertas."""
+        """Busca el producto por EAN en las tiendas que lo permiten y crea sus ofertas."""
         if not product.ean:
             return []
         created = []
         for store in self.stores.active():
-            if store.source_type != "vtex" or self.listings.find(product.id, store.id):
+            source = self.factory.create(store.source_type, store.base_url)
+            if not source.supports_ean_lookup or self.listings.find(product.id, store.id):
                 continue
             ref = ListingRef(0, store.slug, store.source_type, store.base_url, ean=product.ean)
             try:
-                quote = self.factory.create(store.source_type, store.base_url).fetch(ref)
+                quote = source.fetch(ref)
             except PriceSourceError as error:
                 logger.warning("No se pudo buscar en %s: %s", store.slug, error)
                 continue

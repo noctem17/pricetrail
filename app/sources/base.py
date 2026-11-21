@@ -47,6 +47,8 @@ class PriceSource(ABC):
     """
 
     name: str = "base"
+    #: Indica si la fuente puede encontrar un producto solo con su código EAN.
+    supports_ean_lookup: bool = False
 
     @abstractmethod
     def fetch(self, ref: ListingRef) -> PriceQuote | None:

@@ -1,7 +1,7 @@
 import pytest
 import requests
 
-from app.sources import HtmlJsonLdSource, ListingRef, PriceSourceError, SimulatedSource, SourceFactory, VtexSource
+from app.sources import AlkostoSource, HtmlJsonLdSource, ListingRef, PriceSourceError, SimulatedSource, SourceFactory, VtexSource
 
 VTEX_RESPONSE = [{
     "productId": "2327529",
@@ -89,3 +89,39 @@ def test_factory_reuses_instances_and_rejects_unknown_types():
     assert factory.create("vtex", "https://a.test") is factory.create("vtex", "https://a.test")
     with pytest.raises(ValueError):
         factory.create("ftp")
+
+
+ALKOSTO_HTML = """
+<html><body>
+  <h1 class="js-main-title" itemprop="name">Celular REDMI 17 - 256GB</h1>
+  <meta itemprop="priceCurrency" content="COP" />
+  <meta itemprop="price" content="849050.0" />
+  <link itemprop="availability" href="https://schema.org/InStock" />
+  <span class="before-price__basePrice">
+      $1.399.050</span>
+</body></html>
+"""
+
+
+def test_alkosto_source_parses_microdata_and_before_price():
+    quote = AlkostoSource.parse(ALKOSTO_HTML, "https://www.alkosto.com/p/6939093019924", "6939093019924")
+    assert quote.price == 849050.0
+    assert quote.list_price == 1399050.0
+    assert quote.available
+    assert quote.name == "Celular REDMI 17 - 256GB"
+
+
+def test_alkosto_source_builds_url_from_ean_and_handles_404(monkeypatch):
+    requested = []
+
+    class NotFound:
+        status_code = 404
+
+    def fake_get(url, headers, timeout):
+        requested.append(url)
+        return NotFound()
+
+    monkeypatch.setattr(requests, "get", fake_get)
+    ref = ListingRef(1, "alkosto", "alkosto", "https://www.alkosto.com", ean="123")
+    assert AlkostoSource("https://www.alkosto.com", "ua").fetch(ref) is None
+    assert requested == ["https://www.alkosto.com/p/123"]

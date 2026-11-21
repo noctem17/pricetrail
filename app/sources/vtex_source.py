@@ -16,6 +16,7 @@ SEARCH_PATH = "/api/catalog_system/pub/products/search"
 
 class VtexSource(PriceSource):
     name = "vtex"
+    supports_ean_lookup = True
 
     def __init__(self, base_url: str, user_agent: str, timeout: float = 20):
         self.base_url = base_url.rstrip("/")
