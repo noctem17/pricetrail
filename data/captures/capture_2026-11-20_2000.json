@@ -1,0 +1,249 @@
+{
+  "captured_at": "2026-11-20T20:00:04",
+  "errors": [],
+  "records": [
+    {
+      "store": "olimpica",
+      "ean": "7707138056802",
+      "product": "Televisor Hyundai 50\" 4K Roku HYLED5023",
+      "price": 1090353.0,
+      "list_price": 2319900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/televisor-hyundai-50-pulgadas-127cm-hyled5023-roku/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "7707138077883",
+      "product": "Televisor Hyundai 43\" QLED Google TV HYLED4326",
+      "price": 885047.0,
+      "list_price": 1669900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/televisor-hyundai-led-43-pulgadas-109cm-hyled4326-goog/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "7707138006982",
+      "product": "Televisor Hyundai 43\" FHD Roku HYLED4325",
+      "price": 826443.0,
+      "list_price": 1449900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/televisor-hyundai-43-pulgadas-109-2cm-hyled4325-roku/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "7707138006982",
+      "product": "Televisor Hyundai 43\" FHD Roku HYLED4325",
+      "price": 799900.0,
+      "list_price": 1089900.0,
+      "available": false,
+      "url": "https://www.panamericana.com.co/televisor-led-hyundai-de-43-smart-tv-roku-tv-hyled4325rim-696789/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "7707138077883",
+      "product": "Televisor Hyundai 43\" QLED Google TV HYLED4326",
+      "price": 889900.0,
+      "list_price": 1099900.0,
+      "available": true,
+      "url": "https://www.panamericana.com.co/televisor-hyundai-de-43-smart-qled-fhd-hyled4326qg-732512/p"
+    },
+    {
+      "store": "jumbo",
+      "ean": "7707138077883",
+      "product": "Televisor Hyundai 43\" QLED Google TV HYLED4326",
+      "price": 889900.0,
+      "list_price": 1099900.0,
+      "available": true,
+      "url": "https://www.jumbocolombia.com/televisor-qled-smart-fhd-43-pulgadas-hyled4326qg-3689037/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "7707138097317",
+      "product": "Televisor Hyundai 65\" QLED 4K Roku HYLED6516",
+      "price": 1899900.0,
+      "list_price": 2411900.0,
+      "available": false,
+      "url": "https://www.panamericana.com.co/televisor-hyundai-de-65-smart-4k-uhd-qled-hyled6516qr-730596/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "8806091263537",
+      "product": "Televisor LG 43\" FHD 43LM6370PDB",
+      "price": 1055955.0,
+      "list_price": 2399900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/televisor-led-lg-43-pulgadas-fhd-43lm6370pdb-awc/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "7707138097317",
+      "product": "Televisor Hyundai 65\" QLED 4K Roku HYLED6516",
+      "price": 1987440.0,
+      "list_price": 3822000.0,
+      "available": true,
+      "url": "https://www.olimpica.com/televisor-led-hyundai-65-pulgadas-165-1-cm-hyled6516qr-roku/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "7707138056802",
+      "product": "Televisor Hyundai 50\" 4K Roku HYLED5023",
+      "price": 1149900.0,
+      "list_price": 1579900.0,
+      "available": true,
+      "url": "https://www.panamericana.com.co/televisor-hyundai-de-50-smart-tv-4k-hyled5023r4km-714854/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "8806091263537",
+      "product": "Televisor LG 43\" FHD 43LM6370PDB",
+      "price": 899900.0,
+      "list_price": 1899900.0,
+      "available": false,
+      "url": "https://www.panamericana.com.co/televisor-lg-de-43-smart-tv-fhd-lm6370-led-678115/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "8806096701201",
+      "product": "Televisor LG 65\" NanoCell 4K 65NU85",
+      "price": 2450943.0,
+      "list_price": 4299900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/televisor-lg-65-pulgadas-nano-4k-uhd--65nu855bpsa-con-ai-magic-remote/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "8806096701201",
+      "product": "Televisor LG 65\" NanoCell 4K 65NU85",
+      "price": 2299900.0,
+      "list_price": 4299900.0,
+      "available": false,
+      "url": "https://www.panamericana.com.co/televisor-lg-de-65-nano-evo-ai-nu855-smart-tv-4k-uhd-65nu855bpsa-awc-730537/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "7709562439213",
+      "product": "Televisor Caixun 55\" QLED Google TV C55KAUGQ",
+      "price": 1439964.0,
+      "list_price": 3999900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/televisor-caixun-55-pulgadas-139cm-google-qled-uhd-c55kaugq/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "7709562439213",
+      "product": "Televisor Caixun 55\" QLED Google TV C55KAUGQ",
+      "price": 1349900.0,
+      "list_price": 3299900.0,
+      "available": false,
+      "url": "https://www.panamericana.com.co/televisor-caixun-de-55-qled-caixun-smart-tv-google-c55kaugq-728059/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "6902176131578",
+      "product": "Celular ZTE Blade A35E 64GB",
+      "price": 299900.0,
+      "list_price": 399900.0,
+      "available": true,
+      "url": "https://www.panamericana.com.co/celular-zte-blade-a35e-ram-2gb-64gb-6-52-gris-716754/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "6902176131578",
+      "product": "Celular ZTE Blade A35E 64GB",
+      "price": 319900.0,
+      "list_price": 489900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/celular-zte-a35e-4g-64gb-2gb-gris-6902176131578-1002381750/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "1200130016295",
+      "product": "Audífonos JBL Tune Buds 2 Negro",
+      "price": 289900.0,
+      "list_price": 439900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/audifonos-jbl-tune-buds-2-negro-1002412033/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "1200130016295",
+      "product": "Audífonos JBL Tune Buds 2 Negro",
+      "price": 289900.0,
+      "list_price": 599900.0,
+      "available": true,
+      "url": "https://www.panamericana.com.co/audifonos-bluetooth-tune-buds-2-negro-724757/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "1200130027949",
+      "product": "Audífonos JBL Soundgear Clips Negro",
+      "price": 399900.0,
+      "list_price": 799900.0,
+      "available": true,
+      "url": "https://www.panamericana.com.co/audifonos-inalambricos-negros-clip-soundgear-724025/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "1200130027949",
+      "product": "Audífonos JBL Soundgear Clips Negro",
+      "price": 375900.0,
+      "list_price": 584900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/audifonos-jbl-soundgear-clip-bluetooth-negro-1002409768/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "1200130027697",
+      "product": "Audífonos JBL Sense Pro Negro",
+      "price": 479900.0,
+      "list_price": 729900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/audifonos-jbl-sense-pro-negro-1002411903/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "1200130027697",
+      "product": "Audífonos JBL Sense Pro Negro",
+      "price": 899900.0,
+      "list_price": 899900.0,
+      "available": true,
+      "url": "https://www.panamericana.com.co/audifonos-inalambricos-ear-hook-jbl-negros-728571/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "53891178068",
+      "product": "Freidora de aire Oster 3.8 L",
+      "price": 168900.0,
+      "list_price": 303000.0,
+      "available": true,
+      "url": "https://www.olimpica.com/freidora-de-aire-manual-oster-3-8-litros-negra-con-controles-de-tiempo-y-temperatura-1002381251/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "53891178068",
+      "product": "Freidora de aire Oster 3.8 L",
+      "price": 235000.0,
+      "list_price": 235000.0,
+      "available": true,
+      "url": "https://www.panamericana.com.co/freidora-de-aire-oster-de-3-8-litros-686765/p"
+    },
+    {
+      "store": "jumbo",
+      "ean": "53891178068",
+      "product": "Freidora de aire Oster 3.8 L",
+      "price": 219900.0,
+      "list_price": 234900.0,
+      "available": true,
+      "url": "https://www.jumbocolombia.com/freidora-de-aire-3-8-l-manual-oster/p"
+    },
+    {
+      "store": "jumbo",
+      "ean": "1200130016295",
+      "product": "Audífonos JBL Tune Buds 2 Negro",
+      "price": 309900.0,
+      "list_price": 429900.0,
+      "available": true,
+      "url": "https://www.jumbocolombia.com/jbl-tune-buds-2-audifono-bluetooth-48-hrs-cancelacion-de-ruido-20128780/p"
+    }
+  ]
+}
