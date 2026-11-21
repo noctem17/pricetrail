@@ -117,6 +117,8 @@ class ReportService:
         buyable = [record.price for record in history if record.available]
         return {
             "labels": [moment.strftime("%d/%m %H:%M") for moment in labels],
+            # Milisegundos desde 1970: el navegador ubica cada punto a su distancia real en el tiempo.
+            "timestamps": [int(moment.timestamp() * 1000) for moment in labels],
             "series": series,
             "target_price": product.target_price,
             "historic_min": min(buyable, default=None),
