@@ -140,6 +140,30 @@ class AlertService:
                 created.append(alert)
         return created
 
+    #: Tipos que se envían agrupados en un resumen para no saturar al usuario.
+    DIGEST_KINDS = (AlertKind.INFLATED_DISCOUNT,)
+    DIGEST_TOP = 3
+
     def notify(self, alerts: list[Alert]) -> None:
+        """Envía las alertas importantes una a una y las de resumen en un solo mensaje."""
+        digest = [alert for alert in alerts if alert.kind in self.DIGEST_KINDS]
         for alert in alerts:
-            self.notifications.publish(alert.label, alert.message)
+            if alert.kind not in self.DIGEST_KINDS:
+                self.notifications.publish(alert.label, alert.message)
+        if len(digest) == 1:
+            self.notifications.publish(digest[0].label, digest[0].message)
+        elif digest:
+            self.notifications.publish(*self._digest_message(digest))
+
+    def _digest_message(self, alerts: list[Alert]) -> tuple[str, str]:
+        """Resumen con los descuentos anunciados más exagerados de la captura."""
+        pairs = [(alert, alert.listing.latest_record()) for alert in alerts]
+        pairs.sort(key=lambda pair: pair[1].announced_discount_percent, reverse=True)
+
+        lines = [f"Se detectaron {len(alerts)} descuentos inflados. Los más exagerados:"]
+        for alert, record in pairs[: self.DIGEST_TOP]:
+            lines.append(
+                f"• {alert.product.name} en {alert.listing.store.name}: "
+                f"-{record.announced_discount_percent:.0f}% sobre un antes de {cop(record.list_price)}, hoy {cop(record.price)}"
+            )
+        return f"{len(alerts)} descuentos inflados", "\n".join(lines)

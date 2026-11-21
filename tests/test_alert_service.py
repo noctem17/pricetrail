@@ -91,3 +91,18 @@ def test_failing_notifier_does_not_stop_others():
     good = RecordingNotifier()
     NotificationCenter([Broken(), good]).publish("t", "m")
     assert good.messages == [("t", "m")]
+
+
+def test_inflated_discounts_are_sent_as_one_digest(catalog):
+    notifier = RecordingNotifier()
+    service = make_service(notifier)
+    alerts = []
+    for listing in (catalog["listing_a"], catalog["listing_b"]):
+        record = add_record(listing, 1_000_000, list_price=2_500_000)
+        alerts += service.evaluate(listing, record, [], [1_000_000])
+    service.notify(alerts)
+    assert len(alerts) == 2
+    assert len(notifier.messages) == 1
+    title, body = notifier.messages[0]
+    assert title == "2 descuentos inflados"
+    assert "Tienda A" in body and "Tienda B" in body
