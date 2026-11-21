@@ -12,10 +12,10 @@ Ofrecer una aplicación web que registre el precio de productos a lo largo del t
 
 ## Funcionalidades
 
-- **Precios reales de tiendas en línea.** Olímpica, Panamericana y Tiendas Jumbo se consultan mediante su catálogo público (VTEX). Los productos se identifican por su código EAN, así que el mismo producto se compara entre tiendas automáticamente.
+- **Precios reales de tiendas en línea.** Olímpica, Panamericana y Tiendas Jumbo se consultan mediante su catálogo público (VTEX) y Alkosto leyendo el HTML de la página del producto (web scraping). Los productos se identifican por su código EAN, así que el mismo producto se compara entre tiendas automáticamente.
 - **Detector de descuentos inflados.** Compara el precio "antes" que anuncia la tienda con el precio más alto que el sistema ha registrado en cualquier tienda y calcula el descuento real.
 - **Historial y gráficas.** Evolución del precio por tienda con el precio objetivo y el mínimo histórico, filtrable por rango de fechas.
-- **Alertas.** Precio objetivo alcanzado, nuevo mínimo histórico, subida de precio y descuento inflado. Se guardan en la base de datos, se muestran en consola y, opcionalmente, se envían al celular por Telegram.
+- **Alertas.** Precio objetivo alcanzado, nuevo mínimo histórico, subida de precio y descuento inflado. Se guardan en la base de datos, se muestran en consola y, opcionalmente, se envían al celular por Telegram. Los descuentos inflados de una misma captura se agrupan en un solo resumen para no saturar al usuario.
 - **Captura en segundo plano.** Un hilo programado actualiza los precios cada cierto intervalo; las consultas a las tiendas se hacen en paralelo.
 - **CRUD de productos.** Crear, consultar, editar y eliminar productos seguidos, con su precio objetivo y sus URLs por tienda.
 - **Importar y exportar.** Historial en CSV, catálogo en JSON y una copia JSON de cada captura en `data/captures/`.
@@ -109,11 +109,11 @@ La configuración (intervalo de captura, umbrales de alertas, notificaciones) es
 
 ## Estado del proyecto
 
-En desarrollo activo. Captura precios reales desde el 19 de noviembre de 2026.
+En desarrollo activo. Captura precios reales desde el 19 de noviembre de 2026 y hoy sigue 32 productos en 4 tiendas.
 
 Posibles mejoras:
 
-- Más tiendas mediante la estrategia de lectura HTML (JSON-LD), por ejemplo Alkosto o Falabella.
+- Más tiendas mediante la estrategia de lectura HTML (JSON-LD), por ejemplo Falabella.
 - Notificaciones por correo electrónico.
 - Cuentas de usuario con listas de seguimiento personales.
 - Predicción de la mejor fecha de compra a partir del historial.
