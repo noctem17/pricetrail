@@ -1,21 +1,254 @@
 {
   "stores": [
-    {"name": "Olímpica", "slug": "olimpica", "base_url": "https://www.olimpica.com", "source_type": "vtex"},
-    {"name": "Panamericana", "slug": "panamericana", "base_url": "https://www.panamericana.com.co", "source_type": "vtex"},
-    {"name": "Tiendas Jumbo", "slug": "jumbo", "base_url": "https://www.jumbocolombia.com", "source_type": "vtex"}
+    {
+      "name": "Olímpica",
+      "slug": "olimpica",
+      "base_url": "https://www.olimpica.com",
+      "source_type": "vtex"
+    },
+    {
+      "name": "Panamericana",
+      "slug": "panamericana",
+      "base_url": "https://www.panamericana.com.co",
+      "source_type": "vtex"
+    },
+    {
+      "name": "Tiendas Jumbo",
+      "slug": "jumbo",
+      "base_url": "https://www.jumbocolombia.com",
+      "source_type": "vtex"
+    },
+    {
+      "name": "Alkosto",
+      "slug": "alkosto",
+      "base_url": "https://www.alkosto.com",
+      "source_type": "alkosto"
+    }
   ],
   "products": [
-    {"name": "Televisor Hyundai 43\" FHD Roku HYLED4325", "brand": "Hyundai", "category": "Televisores", "ean": "7707138006982", "target_price": 750000},
-    {"name": "Televisor Hyundai 43\" QLED Google TV HYLED4326", "brand": "Hyundai", "category": "Televisores", "ean": "7707138077883", "target_price": 820000},
-    {"name": "Televisor Hyundai 50\" 4K Roku HYLED5023", "brand": "Hyundai", "category": "Televisores", "ean": "7707138056802", "target_price": 1000000},
-    {"name": "Televisor Hyundai 65\" QLED 4K Roku HYLED6516", "brand": "Hyundai", "category": "Televisores", "ean": "7707138097317", "target_price": 1800000},
-    {"name": "Televisor LG 43\" FHD 43LM6370PDB", "brand": "LG", "category": "Televisores", "ean": "8806091263537", "target_price": 850000},
-    {"name": "Televisor LG 65\" NanoCell 4K 65NU85", "brand": "LG", "category": "Televisores", "ean": "8806096701201", "target_price": 2200000},
-    {"name": "Televisor Caixun 55\" QLED Google TV C55KAUGQ", "brand": "Caixun", "category": "Televisores", "ean": "7709562439213", "target_price": 1250000},
-    {"name": "Celular ZTE Blade A35E 64GB", "brand": "ZTE", "category": "Celulares", "ean": "6902176131578", "target_price": 280000},
-    {"name": "Audífonos JBL Tune Buds 2 Negro", "brand": "JBL", "category": "Audio", "ean": "1200130016295", "target_price": 260000},
-    {"name": "Audífonos JBL Soundgear Clips Negro", "brand": "JBL", "category": "Audio", "ean": "1200130027949", "target_price": 350000},
-    {"name": "Audífonos JBL Sense Pro Negro", "brand": "JBL", "category": "Audio", "ean": "1200130027697", "target_price": 450000},
-    {"name": "Freidora de aire Oster 3.8 L", "brand": "Oster", "category": "Electrodomésticos", "ean": "53891178068", "target_price": 160000}
+    {
+      "name": "Televisor Hyundai 43\" FHD Roku HYLED4325",
+      "brand": "Hyundai",
+      "category": "Televisores",
+      "ean": "7707138006982",
+      "target_price": 750000
+    },
+    {
+      "name": "Televisor Hyundai 43\" QLED Google TV HYLED4326",
+      "brand": "Hyundai",
+      "category": "Televisores",
+      "ean": "7707138077883",
+      "target_price": 820000
+    },
+    {
+      "name": "Televisor Hyundai 50\" 4K Roku HYLED5023",
+      "brand": "Hyundai",
+      "category": "Televisores",
+      "ean": "7707138056802",
+      "target_price": 1000000
+    },
+    {
+      "name": "Televisor Hyundai 65\" QLED 4K Roku HYLED6516",
+      "brand": "Hyundai",
+      "category": "Televisores",
+      "ean": "7707138097317",
+      "target_price": 1800000
+    },
+    {
+      "name": "Televisor LG 43\" FHD 43LM6370PDB",
+      "brand": "LG",
+      "category": "Televisores",
+      "ean": "8806091263537",
+      "target_price": 850000
+    },
+    {
+      "name": "Televisor LG 65\" NanoCell 4K 65NU85",
+      "brand": "LG",
+      "category": "Televisores",
+      "ean": "8806096701201",
+      "target_price": 2200000
+    },
+    {
+      "name": "Televisor Caixun 55\" QLED Google TV C55KAUGQ",
+      "brand": "Caixun",
+      "category": "Televisores",
+      "ean": "7709562439213",
+      "target_price": 1250000
+    },
+    {
+      "name": "Celular ZTE Blade A35E 64GB",
+      "brand": "ZTE",
+      "category": "Celulares",
+      "ean": "6902176131578",
+      "target_price": 280000
+    },
+    {
+      "name": "Audífonos JBL Tune Buds 2 Negro",
+      "brand": "JBL",
+      "category": "Audio",
+      "ean": "1200130016295",
+      "target_price": 260000
+    },
+    {
+      "name": "Audífonos JBL Soundgear Clips Negro",
+      "brand": "JBL",
+      "category": "Audio",
+      "ean": "1200130027949",
+      "target_price": 350000
+    },
+    {
+      "name": "Audífonos JBL Sense Pro Negro",
+      "brand": "JBL",
+      "category": "Audio",
+      "ean": "1200130027697",
+      "target_price": 450000
+    },
+    {
+      "name": "Freidora de aire Oster 3.8 L",
+      "brand": "Oster",
+      "category": "Electrodomésticos",
+      "ean": "53891178068",
+      "target_price": 160000
+    },
+    {
+      "name": "Celular Samsung Galaxy A07 128GB Verde",
+      "brand": "Samsung",
+      "category": "Celulares",
+      "ean": "8806097661849",
+      "target_price": 480000.0
+    },
+    {
+      "name": "Celular Samsung Galaxy A17 256GB Negro",
+      "brand": "Samsung",
+      "category": "Celulares",
+      "ean": "8806097667063",
+      "target_price": 760000.0
+    },
+    {
+      "name": "Celular Xiaomi Redmi 17 6GB/256GB Negro",
+      "brand": "Xiaomi",
+      "category": "Celulares",
+      "ean": "6939093019924",
+      "target_price": 650000.0
+    },
+    {
+      "name": "Celular Xiaomi Redmi 17 4GB/128GB Azul",
+      "brand": "Xiaomi",
+      "category": "Celulares",
+      "ean": "6939093017234",
+      "target_price": 520000.0
+    },
+    {
+      "name": "Celular Xiaomi Redmi Note 17 6GB/256GB Negro",
+      "brand": "Xiaomi",
+      "category": "Celulares",
+      "ean": "6932554400705",
+      "target_price": 900000.0
+    },
+    {
+      "name": "Celular Xiaomi Redmi 15C 256GB Azul",
+      "brand": "Xiaomi",
+      "category": "Celulares",
+      "ean": "6932554456108",
+      "target_price": 530000.0
+    },
+    {
+      "name": "Celular Motorola Moto G67 5G 256GB Lima",
+      "brand": "Motorola",
+      "category": "Celulares",
+      "ean": "840493610658",
+      "target_price": 830000.0
+    },
+    {
+      "name": "Celular Motorola Moto G56 5G 256GB Azul",
+      "brand": "Motorola",
+      "category": "Celulares",
+      "ean": "840023293511",
+      "target_price": 720000.0
+    },
+    {
+      "name": "Celular Motorola Moto G06 128GB Verde",
+      "brand": "Motorola",
+      "category": "Celulares",
+      "ean": "840493602639",
+      "target_price": 400000.0
+    },
+    {
+      "name": "Tablet Samsung Galaxy A9 8.7\" 64GB",
+      "brand": "Samsung",
+      "category": "Tablets",
+      "ean": "8806095429960",
+      "target_price": 520000.0
+    },
+    {
+      "name": "Audífonos Samsung Galaxy Buds 3 Pro Blanco",
+      "brand": "Samsung",
+      "category": "Audio",
+      "ean": "8806095658339",
+      "target_price": 540000.0
+    },
+    {
+      "name": "Barra de sonido Samsung HW-B400F",
+      "brand": "Samsung",
+      "category": "Audio",
+      "ean": "8806097046462",
+      "target_price": 220000.0
+    },
+    {
+      "name": "Parlante Xiaomi Sound Party 50W",
+      "brand": "Xiaomi",
+      "category": "Audio",
+      "ean": "6941948706743",
+      "target_price": 320000.0
+    },
+    {
+      "name": "Televisor Samsung 40\" FHD UN40F6000",
+      "brand": "Samsung",
+      "category": "Televisores",
+      "ean": "8806095967806",
+      "target_price": 760000.0
+    },
+    {
+      "name": "Televisor Samsung 43\" Crystal UHD 4K U8500H",
+      "brand": "Samsung",
+      "category": "Televisores",
+      "ean": "8806097956679",
+      "target_price": 1200000.0
+    },
+    {
+      "name": "Televisor Samsung 65\" Crystal UHD 4K U8000H",
+      "brand": "Samsung",
+      "category": "Televisores",
+      "ean": "8806097978336",
+      "target_price": 1970000.0
+    },
+    {
+      "name": "Televisor Samsung 75\" Crystal UHD 4K U8500H",
+      "brand": "Samsung",
+      "category": "Televisores",
+      "ean": "8806099123215",
+      "target_price": 2700000.0
+    },
+    {
+      "name": "Nevera Samsung 236 L No Frost RT22FARADS8",
+      "brand": "Samsung",
+      "category": "Electrodomésticos",
+      "ean": "8806092127500",
+      "target_price": 1530000.0
+    },
+    {
+      "name": "Nevera Samsung 427 L Congelador Inferior RB43DG6005S9",
+      "brand": "Samsung",
+      "category": "Electrodomésticos",
+      "ean": "8806097697367",
+      "target_price": 3050000.0
+    },
+    {
+      "name": "Lavadora Secadora Samsung Eco Bubble 11.5 Kg",
+      "brand": "Samsung",
+      "category": "Electrodomésticos",
+      "ean": "10003806",
+      "target_price": 1920000.0
+    }
   ]
 }
