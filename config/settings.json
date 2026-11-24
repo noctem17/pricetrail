@@ -21,7 +21,7 @@
   "notifications": {
     "console": true,
     "telegram": {
-      "enabled": false,
+      "enabled": true,
       "token_env": "PRICETRAIL_TELEGRAM_TOKEN",
       "chat_id_env": "PRICETRAIL_TELEGRAM_CHAT_ID"
     }
