@@ -7,6 +7,7 @@ Uso:
     python main.py import-captures      Reconstruye la BD desde data/captures/*.json
     python main.py import-csv ARCHIVO   Importa precios desde un CSV
     python main.py export               Exporta historial (CSV) y catálogo (JSON) a data/output
+    python main.py test-telegram        Envía un mensaje de prueba al bot de Telegram
 """
 
 import argparse
@@ -14,7 +15,10 @@ import logging
 import sys
 from datetime import datetime
 
+import requests
+
 from app import create_app
+from app.notifiers import TelegramNotifier
 from app.repositories import ProductRepository
 from app.services.container import ServiceContainer
 from app.settings import BASE_DIR, Settings
@@ -52,6 +56,24 @@ def export(container: ServiceContainer, settings: Settings) -> None:
     print("Catálogo:", service.export_catalog(output / f"catalog_{stamp}.json"))
 
 
+def test_telegram(settings: Settings) -> int:
+    """Envía un mensaje de prueba para comprobar que el bot de Telegram está configurado."""
+    telegram = TelegramNotifier.from_env(
+        settings.get("notifications.telegram.token_env"),
+        settings.get("notifications.telegram.chat_id_env"),
+    )
+    if telegram is None:
+        print("Faltan las variables PRICETRAIL_TELEGRAM_TOKEN y/o PRICETRAIL_TELEGRAM_CHAT_ID.")
+        return 1
+    try:
+        telegram.send("Prueba de PriceTrail", "Si lees esto, las alertas por Telegram funcionan.")
+    except requests.RequestException:
+        print("No se pudo enviar el mensaje. Revisa el token, el chat_id y la conexión a internet.")
+        return 1
+    print("Mensaje enviado. Revisa Telegram.")
+    return 0
+
+
 def run_server(app, settings: Settings) -> None:
     if settings.get("scheduler.enabled", True):
         app.extensions["pricetrail_scheduler"].start()
@@ -63,7 +85,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="PriceTrail: monitor de historial de precios")
     parser.add_argument(
         "command", nargs="?", default="run",
-        choices=["run", "seed", "collect", "import-captures", "import-csv", "export"],
+        choices=["run", "seed", "collect", "import-captures", "import-csv", "export", "test-telegram"],
     )
     parser.add_argument("file", nargs="?", help="archivo CSV para import-csv")
     args = parser.parse_args(argv)
@@ -97,6 +119,8 @@ def main(argv: list[str] | None = None) -> int:
                 print("  RECHAZADA", message)
         elif args.command == "export":
             export(container, settings)
+        elif args.command == "test-telegram":
+            return test_telegram(settings)
     return 0
 
 
