@@ -5,3 +5,4 @@ requests==2.34.2
 beautifulsoup4==4.15.0
 truststore==0.10.5
 pytest==9.2.0
+gunicorn==27.0.1
