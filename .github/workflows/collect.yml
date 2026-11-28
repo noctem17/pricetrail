@@ -38,6 +38,11 @@ jobs:
       - name: Reconstruir la base de datos desde las capturas
         run: python main.py rebuild
 
+      - name: Probar Telegram (solo al ejecutar a mano)
+        if: github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: python main.py test-telegram
+
       - name: Capturar precios
         run: python main.py collect
 
