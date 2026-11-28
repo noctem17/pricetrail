@@ -10,6 +10,7 @@ La lógica de negocio vive en ``app/services`` y el acceso a datos en
 ``app/repositories``, para que los controladores sean delgados.
 """
 
+import os
 from pathlib import Path
 
 import truststore
@@ -42,7 +43,8 @@ def create_app(settings: Settings | None = None, testing: bool = False) -> Flask
         db_path.parent.mkdir(parents=True, exist_ok=True)
         app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{db_path}"
 
-    app.config["SECRET_KEY"] = "pricetrail-dev"
+    # En producción la clave se define con la variable de entorno PRICETRAIL_SECRET_KEY.
+    app.config["SECRET_KEY"] = os.getenv("PRICETRAIL_SECRET_KEY", "pricetrail-dev")
     app.extensions["pricetrail_settings"] = settings
 
     db.init_app(app)

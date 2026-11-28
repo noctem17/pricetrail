@@ -36,6 +36,18 @@ def seed(container: ServiceContainer) -> None:
             print(f"  {product.name}: {', '.join(listing.store.name for listing in found)}")
 
 
+def rebuild(container: ServiceContainer, settings: Settings) -> None:
+    """Arma la base de datos sin internet: catálogo del seed + historial de data/captures.
+
+    Se usa al desplegar (Railway, GitHub Actions), donde la base de datos no se
+    guarda entre ejecuciones y los JSON del repositorio son la fuente de los datos.
+    """
+    service = container.import_export()
+    stores, products = service.load_catalog(SEED_FILE)
+    records = service.import_captures(settings.path_for("captures_dir"))
+    print(f"Tiendas nuevas: {stores} · Productos nuevos: {products} · Precios importados: {records}")
+
+
 def collect(container: ServiceContainer) -> None:
     summary = container.tracker().capture_all()
     print(
@@ -85,7 +97,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="PriceTrail: monitor de historial de precios")
     parser.add_argument(
         "command", nargs="?", default="run",
-        choices=["run", "seed", "collect", "import-captures", "import-csv", "export", "test-telegram"],
+        choices=["run", "seed", "collect", "import-captures", "rebuild", "import-csv", "export", "test-telegram"],
     )
     parser.add_argument("file", nargs="?", help="archivo CSV para import-csv")
     args = parser.parse_args(argv)
@@ -107,6 +119,8 @@ def main(argv: list[str] | None = None) -> int:
             seed(container)
         elif args.command == "collect":
             collect(container)
+        elif args.command == "rebuild":
+            rebuild(container, settings)
         elif args.command == "import-captures":
             count = container.import_export().import_captures(settings.path_for("captures_dir"))
             print(f"Registros importados: {count}")
