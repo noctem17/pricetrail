@@ -62,6 +62,8 @@ Otros comandos:
 | Comando | Descripción |
 |---|---|
 | `python main.py collect` | Captura los precios una vez (útil para tareas programadas) |
+| `python main.py rebuild` | Arma la base de datos con el catálogo y las capturas guardadas, sin consultar las tiendas |
+| `python scripts/compare_captures.py A.json B.json` | Compara dos capturas (por ejemplo, antes y durante el Black Friday) |
 | `python main.py export` | Exporta historial (CSV) y catálogo (JSON) a `data/output/` |
 | `python main.py import-csv archivo.csv` | Importa precios desde un CSV |
 | `python -m pytest` | Ejecuta las pruebas |
@@ -73,6 +75,18 @@ La configuración (intervalo de captura, umbrales de alertas, notificaciones) es
 1. Crea un bot con [@BotFather](https://t.me/BotFather) y copia su token.
 2. Escríbele al bot y obtén tu `chat_id` en `https://api.telegram.org/bot<TOKEN>/getUpdates`.
 3. Define las variables de entorno `PRICETRAIL_TELEGRAM_TOKEN` y `PRICETRAIL_TELEGRAM_CHAT_ID` y pon `"enabled": true` en la sección `notifications.telegram` de `config/settings.json`.
+
+## Despliegue
+
+- **Capturas automáticas:** el workflow `.github/workflows/collect.yml` corre en GitHub Actions a las 8:00, 14:00 y 20:00 (hora de Colombia). Reconstruye la base de datos con `rebuild`, captura los precios y guarda el JSON en `data/captures` con un commit. Las alertas se envían a Telegram si el repositorio tiene los *secrets* `PRICETRAIL_TELEGRAM_TOKEN` y `PRICETRAIL_TELEGRAM_CHAT_ID`.
+- **Aplicación web:** el `Dockerfile` construye la imagen que se despliega en Railway. Al arrancar ejecuta `rebuild` y sirve la aplicación con gunicorn en el puerto `PORT`. Cada captura nueva en el repositorio genera un nuevo despliegue con los datos actualizados.
+
+```bash
+docker build -t pricetrail .
+docker run -p 8000:8000 pricetrail   # http://127.0.0.1:8000
+```
+
+Variables de entorno opcionales: `PRICETRAIL_SECRET_KEY` (clave de sesión de Flask) y `PRICETRAIL_SCHEDULER=1` (activa el planificador interno en el contenedor).
 
 ## Estructura del repositorio
 
@@ -91,9 +105,11 @@ La configuración (intervalo de captura, umbrales de alertas, notificaciones) es
 │   ├── input/           Archivos para importar
 │   └── output/          Exportaciones
 ├── documentation/       Informe, propuesta y evidencias
-├── scripts/             Script para capturas programadas
+├── scripts/             Captura programada en Windows y comparación de capturas
 ├── tests/               Pruebas automáticas
 ├── main.py
+├── wsgi.py              Entrada para gunicorn
+├── Dockerfile
 └── requirements.txt
 ```
 
