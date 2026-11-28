@@ -1,0 +1,55 @@
+name: Captura de precios
+
+on:
+  schedule:
+    # 8:00, 14:00 y 20:00 en Colombia (UTC-5)
+    - cron: "0 13 * * *"
+    - cron: "0 19 * * *"
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: price-capture
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    # Solo en el repositorio público, para que las copias privadas no capturen dos veces.
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    env:
+      TZ: America/Bogota
+      PRICETRAIL_TELEGRAM_TOKEN: ${{ secrets.PRICETRAIL_TELEGRAM_TOKEN }}
+      PRICETRAIL_TELEGRAM_CHAT_ID: ${{ secrets.PRICETRAIL_TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Reconstruir la base de datos desde las capturas
+        run: python main.py rebuild
+
+      - name: Capturar precios
+        run: python main.py collect
+
+      - name: Guardar la captura en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/captures
+          if git diff --cached --quiet; then
+            echo "No hay captura nueva"
+            exit 0
+          fi
+          git commit -m "Add price capture $(date '+%Y-%m-%d %H:%M')"
+          git pull --rebase
+          git push
