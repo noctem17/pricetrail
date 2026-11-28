@@ -5,7 +5,7 @@ Uso (desde la raíz del proyecto):
 
 Lee los JSON de data/captures, compara cada oferta (tienda + EAN) disponible en
 ambas fechas, revisa las capturas intermedias para detectar precios que subieron
-y luego bajaron, y guarda la tabla completa en documentation/evidence.
+y luego bajaron, y guarda la tabla completa en data/output.
 """
 
 import csv
@@ -16,7 +16,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 CAPTURES_DIR = BASE_DIR / "data" / "captures"
-OUTPUT_DIR = BASE_DIR / "documentation" / "evidence"
+OUTPUT_DIR = BASE_DIR / "data" / "output"
 INFLATED_GAP = 1.15  # mismo umbral que alerts.inflated_discount_gap_percent
 
 

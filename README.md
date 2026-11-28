@@ -4,8 +4,6 @@
 
 Durante eventos como el Black Friday muchas tiendas anuncian grandes descuentos sobre un precio "antes" que nadie puede verificar. PriceTrail consulta periódicamente los precios reales de tiendas colombianas, guarda su historial, los compara entre tiendas y avisa cuando un precio baja de verdad… o cuando el descuento anunciado está inflado.
 
-![Tablero de PriceTrail](documentation/evidence/dashboard.png)
-
 ## Objetivo
 
 Ofrecer una aplicación web que registre el precio de productos a lo largo del tiempo en varias tiendas, muestre su evolución en gráficas y genere alertas útiles para decidir cuándo y dónde comprar.
@@ -104,7 +102,6 @@ Variables de entorno opcionales: `PRICETRAIL_SECRET_KEY` (clave de sesión de Fl
 │   ├── captures/        Capturas reales de precios en JSON
 │   ├── input/           Archivos para importar
 │   └── output/          Exportaciones
-├── documentation/       Informe, propuesta y evidencias
 ├── scripts/             Captura programada en Windows y comparación de capturas
 ├── tests/               Pruebas automáticas
 ├── main.py
@@ -112,16 +109,6 @@ Variables de entorno opcionales: `PRICETRAIL_SECRET_KEY` (clave de sesión de Fl
 ├── Dockerfile
 └── requirements.txt
 ```
-
-## Ejemplos
-
-**Comparación entre tiendas y descuento real de un producto**
-
-![Detalle de producto](documentation/evidence/product_detail.png)
-
-**Alertas generadas en una captura**
-
-![Alertas](documentation/evidence/alerts.png)
 
 ## Estado del proyecto
 
