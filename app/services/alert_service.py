@@ -49,8 +49,10 @@ class TargetReachedRule(AlertRule):
         target = ctx.product.target_price
         if not target or not ctx.record.available or ctx.record.price > target:
             return None
-        was_above = not ctx.previous or ctx.previous[-1].price > target
-        if not was_above and ctx.alerts.last_for(ctx.listing.id, self.kind):
+        # Solo avisa cuando cruza el objetivo (o vuelve a estar disponible por debajo de él).
+        # Se decide con el historial y no con la tabla de alertas, que en GitHub Actions empieza vacía.
+        last = ctx.previous[-1] if ctx.previous else None
+        if last and last.available and last.price <= target:
             return None
         return (
             f"{ctx.product.name} está a {cop(ctx.record.price)} en {ctx.store_name}, "
@@ -99,6 +101,13 @@ class InflatedDiscountRule(AlertRule):
         report = ctx.analyzer.analyze(ctx.record.price, ctx.record.list_price, ctx.observed_prices)
         if not report.is_inflated:
             return None
+        if ctx.previous and self._same_offer(ctx.previous[-1], ctx.record):
+            # Ya era la misma oferta en la captura anterior: el usuario ya fue avisado.
+            # Se decide con el historial de precios y no con la tabla de alertas, porque en
+            # GitHub Actions la base de datos se reconstruye y las alertas no se conservan.
+            previous_report = ctx.analyzer.analyze(ctx.previous[-1].price, ctx.previous[-1].list_price, ctx.observed_prices)
+            if previous_report.is_inflated:
+                return None
         last = ctx.alerts.last_for(ctx.listing.id, self.kind)
         if last and last.created_at > datetime.now() - timedelta(hours=20):
             return None
@@ -107,6 +116,10 @@ class InflatedDiscountRule(AlertRule):
             f"(antes {cop(report.list_price)}), pero el precio más alto registrado es "
             f"{cop(report.reference_price)}. El descuento real es {report.real_percent:.0f}%."
         )
+
+    @staticmethod
+    def _same_offer(previous: PriceRecord, record: PriceRecord) -> bool:
+        return previous.price == record.price and previous.list_price == record.list_price
 
 
 DEFAULT_RULES: tuple[AlertRule, ...] = (TargetReachedRule(), NewLowRule(), PriceHikeRule(), InflatedDiscountRule())
