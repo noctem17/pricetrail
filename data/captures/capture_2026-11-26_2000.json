@@ -1,0 +1,816 @@
+{
+  "captured_at": "2026-11-26T20:00:13",
+  "errors": [],
+  "records": [
+    {
+      "store": "olimpica",
+      "ean": "7707138006982",
+      "product": "Televisor Hyundai 43\" FHD Roku HYLED4325",
+      "price": 826443.0,
+      "list_price": 1449900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/televisor-hyundai-43-pulgadas-109-2cm-hyled4325-roku/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "7707138077883",
+      "product": "Televisor Hyundai 43\" QLED Google TV HYLED4326",
+      "price": 889900.0,
+      "list_price": 1099900.0,
+      "available": true,
+      "url": "https://www.panamericana.com.co/televisor-hyundai-de-43-smart-qled-fhd-hyled4326qg-732512/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "7707138077883",
+      "product": "Televisor Hyundai 43\" QLED Google TV HYLED4326",
+      "price": 885047.0,
+      "list_price": 1669900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/televisor-hyundai-led-43-pulgadas-109cm-hyled4326-goog/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "7707138056802",
+      "product": "Televisor Hyundai 50\" 4K Roku HYLED5023",
+      "price": 1113552.0,
+      "list_price": 2319900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/televisor-hyundai-50-pulgadas-127cm-hyled5023-roku/p"
+    },
+    {
+      "store": "jumbo",
+      "ean": "7707138077883",
+      "product": "Televisor Hyundai 43\" QLED Google TV HYLED4326",
+      "price": 889900.0,
+      "list_price": 1099900.0,
+      "available": true,
+      "url": "https://www.jumbocolombia.com/televisor-qled-smart-fhd-43-pulgadas-hyled4326qg-3689037/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "7707138006982",
+      "product": "Televisor Hyundai 43\" FHD Roku HYLED4325",
+      "price": 799900.0,
+      "list_price": 1089900.0,
+      "available": false,
+      "url": "https://www.panamericana.com.co/televisor-led-hyundai-de-43-smart-tv-roku-tv-hyled4325rim-696789/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "7707138056802",
+      "product": "Televisor Hyundai 50\" 4K Roku HYLED5023",
+      "price": 1149900.0,
+      "list_price": 1579900.0,
+      "available": true,
+      "url": "https://www.panamericana.com.co/televisor-hyundai-de-50-smart-tv-4k-hyled5023r4km-714854/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "7707138097317",
+      "product": "Televisor Hyundai 65\" QLED 4K Roku HYLED6516",
+      "price": 1899900.0,
+      "list_price": 2411900.0,
+      "available": false,
+      "url": "https://www.panamericana.com.co/televisor-hyundai-de-65-smart-4k-uhd-qled-hyled6516qr-730596/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "8806091263537",
+      "product": "Televisor LG 43\" FHD 43LM6370PDB",
+      "price": 1055955.0,
+      "list_price": 2399900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/televisor-led-lg-43-pulgadas-fhd-43lm6370pdb-awc/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "7707138097317",
+      "product": "Televisor Hyundai 65\" QLED 4K Roku HYLED6516",
+      "price": 1911000.0,
+      "list_price": 3822000.0,
+      "available": true,
+      "url": "https://www.olimpica.com/televisor-led-hyundai-65-pulgadas-165-1-cm-hyled6516qr-roku/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "8806091263537",
+      "product": "Televisor LG 43\" FHD 43LM6370PDB",
+      "price": 899900.0,
+      "list_price": 1899900.0,
+      "available": false,
+      "url": "https://www.panamericana.com.co/televisor-lg-de-43-smart-tv-fhd-lm6370-led-678115/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "8806096701201",
+      "product": "Televisor LG 65\" NanoCell 4K 65NU85",
+      "price": 2407944.0,
+      "list_price": 4299900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/televisor-lg-65-pulgadas-nano-4k-uhd--65nu855bpsa-con-ai-magic-remote/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "8806096701201",
+      "product": "Televisor LG 65\" NanoCell 4K 65NU85",
+      "price": 2299900.0,
+      "list_price": 4299900.0,
+      "available": false,
+      "url": "https://www.panamericana.com.co/televisor-lg-de-65-nano-evo-ai-nu855-smart-tv-4k-uhd-65nu855bpsa-awc-730537/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "7709562439213",
+      "product": "Televisor Caixun 55\" QLED Google TV C55KAUGQ",
+      "price": 1439964.0,
+      "list_price": 3999900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/televisor-caixun-55-pulgadas-139cm-google-qled-uhd-c55kaugq/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "6902176131578",
+      "product": "Celular ZTE Blade A35E 64GB",
+      "price": 319900.0,
+      "list_price": 489900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/celular-zte-a35e-4g-64gb-2gb-gris-6902176131578-1002381750/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "7709562439213",
+      "product": "Televisor Caixun 55\" QLED Google TV C55KAUGQ",
+      "price": 1349900.0,
+      "list_price": 3299900.0,
+      "available": false,
+      "url": "https://www.panamericana.com.co/televisor-caixun-de-55-qled-caixun-smart-tv-google-c55kaugq-728059/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "6902176131578",
+      "product": "Celular ZTE Blade A35E 64GB",
+      "price": 299900.0,
+      "list_price": 399900.0,
+      "available": true,
+      "url": "https://www.panamericana.com.co/celular-zte-blade-a35e-ram-2gb-64gb-6-52-gris-716754/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "1200130016295",
+      "product": "Audífonos JBL Tune Buds 2 Negro",
+      "price": 289900.0,
+      "list_price": 599900.0,
+      "available": true,
+      "url": "https://www.panamericana.com.co/audifonos-bluetooth-tune-buds-2-negro-724757/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "1200130027949",
+      "product": "Audífonos JBL Soundgear Clips Negro",
+      "price": 375900.0,
+      "list_price": 584900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/audifonos-jbl-soundgear-clip-bluetooth-negro-1002409768/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "1200130027949",
+      "product": "Audífonos JBL Soundgear Clips Negro",
+      "price": 399900.0,
+      "list_price": 799900.0,
+      "available": true,
+      "url": "https://www.panamericana.com.co/audifonos-inalambricos-negros-clip-soundgear-724025/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "1200130027697",
+      "product": "Audífonos JBL Sense Pro Negro",
+      "price": 899900.0,
+      "list_price": 899900.0,
+      "available": true,
+      "url": "https://www.panamericana.com.co/audifonos-inalambricos-ear-hook-jbl-negros-728571/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "53891178068",
+      "product": "Freidora de aire Oster 3.8 L",
+      "price": 189000.0,
+      "list_price": 303000.0,
+      "available": true,
+      "url": "https://www.olimpica.com/freidora-de-aire-manual-oster-3-8-litros-negra-con-controles-de-tiempo-y-temperatura-1002381251/p"
+    },
+    {
+      "store": "jumbo",
+      "ean": "53891178068",
+      "product": "Freidora de aire Oster 3.8 L",
+      "price": 219900.0,
+      "list_price": 234900.0,
+      "available": true,
+      "url": "https://www.jumbocolombia.com/freidora-de-aire-3-8-l-manual-oster/p"
+    },
+    {
+      "store": "jumbo",
+      "ean": "1200130016295",
+      "product": "Audífonos JBL Tune Buds 2 Negro",
+      "price": 309900.0,
+      "list_price": 429900.0,
+      "available": true,
+      "url": "https://www.jumbocolombia.com/jbl-tune-buds-2-audifono-bluetooth-48-hrs-cancelacion-de-ruido-20128780/p"
+    },
+    {
+      "store": "alkosto",
+      "ean": "7707138006982",
+      "product": "Televisor Hyundai 43\" FHD Roku HYLED4325",
+      "price": 799900.0,
+      "list_price": 1089900.0,
+      "available": true,
+      "url": "https://www.alkosto.com/tv-hyundai-43-pulgadas-1092cm-hyled4325rim-fhd-led-smart/p/7707138006982"
+    },
+    {
+      "store": "alkosto",
+      "ean": "7707138097317",
+      "product": "Televisor Hyundai 65\" QLED 4K Roku HYLED6516",
+      "price": 1899900.0,
+      "list_price": 2345900.0,
+      "available": true,
+      "url": "https://www.alkosto.com/tv-hyundai-65-pulgadas-1651cm-hyled6516qr-4k-uhd-qled/p/7707138097317"
+    },
+    {
+      "store": "panamericana",
+      "ean": "53891178068",
+      "product": "Freidora de aire Oster 3.8 L",
+      "price": 235000.0,
+      "list_price": 235000.0,
+      "available": true,
+      "url": "https://www.panamericana.com.co/freidora-de-aire-oster-de-3-8-litros-686765/p"
+    },
+    {
+      "store": "alkosto",
+      "ean": "8806096701201",
+      "product": "Televisor LG 65\" NanoCell 4K 65NU85",
+      "price": 2399900.0,
+      "list_price": 4299900.0,
+      "available": true,
+      "url": "https://www.alkosto.com/tv-lg-65-pulgadas-165-cm-65nu855bpsa-nano-4k-uhd-led-smart/p/8806096701201"
+    },
+    {
+      "store": "alkosto",
+      "ean": "1200130027949",
+      "product": "Audífonos JBL Soundgear Clips Negro",
+      "price": 399900.0,
+      "list_price": 574900.0,
+      "available": true,
+      "url": "https://www.alkosto.com/audifonos-jbl-inalambricos-bluetooth-open-ear-tws/p/1200130027949"
+    },
+    {
+      "store": "alkosto",
+      "ean": "6902176131578",
+      "product": "Celular ZTE Blade A35E 64GB",
+      "price": 319900.0,
+      "list_price": null,
+      "available": false,
+      "url": "https://www.alkosto.com/celular-zte-blade-a35e-64gb-4g-gris-ram-2gb-bateria/p/6902176131578"
+    },
+    {
+      "store": "alkosto",
+      "ean": "8806097661849",
+      "product": "Celular Samsung Galaxy A07 128GB Verde",
+      "price": 499050.0,
+      "list_price": 549050.0,
+      "available": true,
+      "url": "https://www.alkosto.com/celular-samsung-galaxy-a07-128gb-4g-verde-ram-4gb-bateria/p/8806097661849"
+    },
+    {
+      "store": "panamericana",
+      "ean": "8806097661849",
+      "product": "Celular Samsung Galaxy A07 128GB Verde",
+      "price": 529900.0,
+      "list_price": 529900.0,
+      "available": false,
+      "url": "https://www.panamericana.com.co/celular-samsung-galaxy-a07-ram-4-gb-128-gb-6-7-verde-725140/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "8806097661849",
+      "product": "Celular Samsung Galaxy A07 128GB Verde",
+      "price": 508704.0,
+      "list_price": 529900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/celular-samsung--a07-4gb-128gb-verde/p"
+    },
+    {
+      "store": "alkosto",
+      "ean": "1200130016295",
+      "product": "Audífonos JBL Tune Buds 2 Negro",
+      "price": 369900.0,
+      "list_price": null,
+      "available": false,
+      "url": "https://www.alkosto.com/audifonos-jbl-inalambricos-bluetooth-in-ear-tws-tune-buds/p/1200130016295"
+    },
+    {
+      "store": "alkosto",
+      "ean": "1200130027697",
+      "product": "Audífonos JBL Sense Pro Negro",
+      "price": 589900.0,
+      "list_price": 648900.0,
+      "available": true,
+      "url": "https://www.alkosto.com/audifonos-jbl-inalambricos-bluetooth-open-ear-tws-sensepro/p/1200130027697"
+    },
+    {
+      "store": "alkosto",
+      "ean": "8806097667063",
+      "product": "Celular Samsung Galaxy A17 256GB Negro",
+      "price": 849050.0,
+      "list_price": 1099050.0,
+      "available": true,
+      "url": "https://www.alkosto.com/celular-samsung-galaxy-a17-256gb-4g-negro-ram-8gb-bateria/p/8806097667063"
+    },
+    {
+      "store": "olimpica",
+      "ean": "8806097667063",
+      "product": "Celular Samsung Galaxy A17 256GB Negro",
+      "price": 849915.0,
+      "list_price": 999900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/celular-samsung-a17-lte-8gb-256gb-negro/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "8806097667063",
+      "product": "Celular Samsung Galaxy A17 256GB Negro",
+      "price": 999900.0,
+      "list_price": 999900.0,
+      "available": true,
+      "url": "https://www.panamericana.com.co/celular-samsung-galaxy-a17-ram-8-gb-256-gb-6-7-negro-725144/p"
+    },
+    {
+      "store": "alkosto",
+      "ean": "6939093019924",
+      "product": "Celular Xiaomi Redmi 17 6GB/256GB Negro",
+      "price": 799050.0,
+      "list_price": 1399050.0,
+      "available": true,
+      "url": "https://www.alkosto.com/celular-redmi-17-256gb-4g-negro-ram-6gb-bateria-7500mah/p/6939093019924"
+    },
+    {
+      "store": "olimpica",
+      "ean": "6939093019924",
+      "product": "Celular Xiaomi Redmi 17 6GB/256GB Negro",
+      "price": 779900.0,
+      "list_price": 1069900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/celular-xiaomi-redmi-17-256gb-6gb-negro-1002411869/p"
+    },
+    {
+      "store": "jumbo",
+      "ean": "8806097667063",
+      "product": "Celular Samsung Galaxy A17 256GB Negro",
+      "price": 849900.0,
+      "list_price": 999900.0,
+      "available": true,
+      "url": "https://www.jumbocolombia.com/celular-samsung-galaxy-a17-lte-8gb-256gb-negro-3706227/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "6939093019924",
+      "product": "Celular Xiaomi Redmi 17 6GB/256GB Negro",
+      "price": 849900.0,
+      "list_price": 1099900.0,
+      "available": true,
+      "url": "https://www.panamericana.com.co/celular-xiaomi-redmi-17-ram-6gb-256gb-6-9-negro-733617/p"
+    },
+    {
+      "store": "jumbo",
+      "ean": "6939093019924",
+      "product": "Celular Xiaomi Redmi 17 6GB/256GB Negro",
+      "price": 799900.0,
+      "list_price": 1099900.0,
+      "available": true,
+      "url": "https://www.jumbocolombia.com/celular-xiaomi-redmi-17-6gb256gb-black-452337/p"
+    },
+    {
+      "store": "alkosto",
+      "ean": "6939093017234",
+      "product": "Celular Xiaomi Redmi 17 4GB/128GB Azul",
+      "price": 569050.0,
+      "list_price": 899050.0,
+      "available": true,
+      "url": "https://www.alkosto.com/celular-redmi-17-128gb-4g-azul-ram-4gb-bateria-7500mah/p/6939093017234"
+    },
+    {
+      "store": "panamericana",
+      "ean": "6939093017234",
+      "product": "Celular Xiaomi Redmi 17 4GB/128GB Azul",
+      "price": 599900.0,
+      "list_price": 899900.0,
+      "available": true,
+      "url": "https://www.panamericana.com.co/celular-xiaomi-redmi-17-ram-4gb-128gb-6-9-azul-oscuro-733615/p"
+    },
+    {
+      "store": "jumbo",
+      "ean": "6939093017234",
+      "product": "Celular Xiaomi Redmi 17 4GB/128GB Azul",
+      "price": 589900.0,
+      "list_price": 899900.0,
+      "available": true,
+      "url": "https://www.jumbocolombia.com/celular-xiaomi-redmi-17-4gb128gb-deep-blue-452329/p"
+    },
+    {
+      "store": "alkosto",
+      "ean": "6932554400705",
+      "product": "Celular Xiaomi Redmi Note 17 6GB/256GB Negro",
+      "price": 819050.0,
+      "list_price": 1399050.0,
+      "available": true,
+      "url": "https://www.alkosto.com/celular-redmi-note-17-256gb-4g-negro-ram-6gb-bateria/p/6932554400705"
+    },
+    {
+      "store": "olimpica",
+      "ean": "6939093017234",
+      "product": "Celular Xiaomi Redmi 17 4GB/128GB Azul",
+      "price": 579900.0,
+      "list_price": 889900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/celular-xiaomi-redmi-17-128gb-4gb-azul-1002411870/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "6932554400705",
+      "product": "Celular Xiaomi Redmi Note 17 6GB/256GB Negro",
+      "price": 999900.0,
+      "list_price": 1399900.0,
+      "available": true,
+      "url": "https://www.panamericana.com.co/celular-xiaomi-redmi-note-17-ram-6gb-256gb-6-99-negro-733610/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "6932554400705",
+      "product": "Celular Xiaomi Redmi Note 17 6GB/256GB Negro",
+      "price": 809900.0,
+      "list_price": 1079900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/celular-xiaomi-redmi-note-17-256gb-6gb-negro-1002414379/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "6932554456108",
+      "product": "Celular Xiaomi Redmi 15C 256GB Azul",
+      "price": 584900.0,
+      "list_price": 799900.0,
+      "available": false,
+      "url": "https://www.panamericana.com.co/celular-xiaomi-redmi-15c-ram-8-gb-256-gb-azul-715444/p"
+    },
+    {
+      "store": "jumbo",
+      "ean": "6932554400705",
+      "product": "Celular Xiaomi Redmi Note 17 6GB/256GB Negro",
+      "price": 859900.0,
+      "list_price": 1399900.0,
+      "available": true,
+      "url": "https://www.jumbocolombia.com/celular-xiaomi-redmi-note-17-6gb-256gb-black-459626/p"
+    },
+    {
+      "store": "alkosto",
+      "ean": "840493610658",
+      "product": "Celular Motorola Moto G67 5G 256GB Lima",
+      "price": 949050.0,
+      "list_price": 1899050.0,
+      "available": true,
+      "url": "https://www.alkosto.com/celular-motorola-g67-256gb-5g-lima-ram-8gb-bateria-5200mah/p/840493610658"
+    },
+    {
+      "store": "olimpica",
+      "ean": "6932554456108",
+      "product": "Celular Xiaomi Redmi 15C 256GB Azul",
+      "price": 709900.0,
+      "list_price": 849900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/celular-xiaomi-redmi-15c-256gb--azul-lunar-1002417323/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "840493610658",
+      "product": "Celular Motorola Moto G67 5G 256GB Lima",
+      "price": 889000.0,
+      "list_price": 1899000.0,
+      "available": true,
+      "url": "https://www.panamericana.com.co/celular-motorola-g67-6-8-5g-ram-8-gb-256-gb-lima-725008/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "840493610658",
+      "product": "Celular Motorola Moto G67 5G 256GB Lima",
+      "price": 909900.0,
+      "list_price": 1389900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/celular-motorola-moto-g67-256gb-8gb-verde-1002414370/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "840023293511",
+      "product": "Celular Motorola Moto G56 5G 256GB Azul",
+      "price": 784900.0,
+      "list_price": 1599900.0,
+      "available": false,
+      "url": "https://www.panamericana.com.co/celular-motorola-g56-ram-8-gb-256-gb-azul-marino-712271/p"
+    },
+    {
+      "store": "alkosto",
+      "ean": "840493602639",
+      "product": "Celular Motorola Moto G06 128GB Verde",
+      "price": 499050.0,
+      "list_price": 699050.0,
+      "available": true,
+      "url": "https://www.alkosto.com/celular-motorola-g06-128gb-4g-azul-ram-4gb-bateria-5200mah/p/840493602639"
+    },
+    {
+      "store": "jumbo",
+      "ean": "840493610658",
+      "product": "Celular Motorola Moto G67 5G 256GB Lima",
+      "price": 949900.0,
+      "list_price": 1899900.0,
+      "available": true,
+      "url": "https://www.jumbocolombia.com/celular-motorola-g67-5g-8gb-256gb-lima-3743787/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "840023293511",
+      "product": "Celular Motorola Moto G56 5G 256GB Azul",
+      "price": 879945.0,
+      "list_price": 1599900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/celular-motorola-g56-5g-256gb-azul/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "840493602639",
+      "product": "Celular Motorola Moto G06 128GB Verde",
+      "price": 449900.0,
+      "list_price": 689900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/celular-motorola-g06-128gb-4gb-verde-840493602639-1002402546/p"
+    },
+    {
+      "store": "panamericana",
+      "ean": "840493602639",
+      "product": "Celular Motorola Moto G06 128GB Verde",
+      "price": 484000.0,
+      "list_price": 699000.0,
+      "available": true,
+      "url": "https://www.panamericana.com.co/celular-motorola-g06-ram-4-gb-128-gb-verde-717431/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "8806095429960",
+      "product": "Tablet Samsung Galaxy A9 8.7\" 64GB",
+      "price": 579900.0,
+      "list_price": 929900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/tablet-samsung-galaxy-a9-8-7--64gb-4gb-ram-gris-1002391074/p"
+    },
+    {
+      "store": "jumbo",
+      "ean": "8806095429960",
+      "product": "Tablet Samsung Galaxy A9 8.7\" 64GB",
+      "price": 808900.0,
+      "list_price": 1156900.0,
+      "available": true,
+      "url": "https://www.jumbocolombia.com/tablet-samsung-galaxy-a9-8-7--64gb-4gb-ram-gris-20138471/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "8806095658339",
+      "product": "Audífonos Samsung Galaxy Buds 3 Pro Blanco",
+      "price": 599900.0,
+      "list_price": 899900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/samsung-galaxy-buds-3-pro-blanco-1002409485/p"
+    },
+    {
+      "store": "jumbo",
+      "ean": "8806095658339",
+      "product": "Audífonos Samsung Galaxy Buds 3 Pro Blanco",
+      "price": 799900.0,
+      "list_price": 799900.0,
+      "available": true,
+      "url": "https://www.jumbocolombia.com/audifonos-galaxy-buds3-pro-blanco-3641482/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "8806097046462",
+      "product": "Barra de sonido Samsung HW-B400F",
+      "price": 244200.0,
+      "list_price": 426050.0,
+      "available": true,
+      "url": "https://www.olimpica.com/barra-de-sonido-samsung-hw-b400f-zl-negro-1002413052/p"
+    },
+    {
+      "store": "jumbo",
+      "ean": "8806097046462",
+      "product": "Barra de sonido Samsung HW-B400F",
+      "price": 199900.0,
+      "list_price": 599900.0,
+      "available": true,
+      "url": "https://www.jumbocolombia.com/barra-de-sonido-samsung-hw-b400fzl-396589/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "6941948706743",
+      "product": "Parlante Xiaomi Sound Party 50W",
+      "price": 349900.0,
+      "list_price": 499900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/xiaomi-sound-party-parlante-bluetooth-50w-sonido-potente-power-bank-ip67-negro-con-microfono-de-solapa-de-regalo-1002397796/p"
+    },
+    {
+      "store": "alkosto",
+      "ean": "8806097046462",
+      "product": "Barra de sonido Samsung HW-B400F",
+      "price": 249900.0,
+      "list_price": 599900.0,
+      "available": true,
+      "url": "https://www.alkosto.com/barra-sonido-samsung-hw-b400f-zl-negro/p/8806097046462"
+    },
+    {
+      "store": "jumbo",
+      "ean": "8806095967806",
+      "product": "Televisor Samsung 40\" FHD UN40F6000",
+      "price": 849900.0,
+      "list_price": 1999900.0,
+      "available": true,
+      "url": "https://www.jumbocolombia.com/televisor-samsung-40-pulgadas-led-smart-tv-fhd-tv-un40f6000fkxzl-3701381/p"
+    },
+    {
+      "store": "alkosto",
+      "ean": "6941948706743",
+      "product": "Parlante Xiaomi Sound Party 50W",
+      "price": 499900.0,
+      "list_price": 899900.0,
+      "available": true,
+      "url": "https://www.alkosto.com/parlante-xiaomi-bluetooth-sound-party-50w-puerto-usb-c/p/6941948706743"
+    },
+    {
+      "store": "olimpica",
+      "ean": "8806095967806",
+      "product": "Televisor Samsung 40\" FHD UN40F6000",
+      "price": 849950.0,
+      "list_price": 1699900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/televisor-samsung-40-pulgadas-101cm-fhd-smart-un40f6000fkxzl/p"
+    },
+    {
+      "store": "jumbo",
+      "ean": "6941948706743",
+      "product": "Parlante Xiaomi Sound Party 50W",
+      "price": 359900.0,
+      "list_price": 499900.0,
+      "available": true,
+      "url": "https://www.jumbocolombia.com/xiaomi-sound-party-parlante-bluetooth-50w-sonido-potente-power-bank-ip67-negro-con-microfono-de-solapa-de-regalo-20139367/p"
+    },
+    {
+      "store": "alkosto",
+      "ean": "8806095658339",
+      "product": "Audífonos Samsung Galaxy Buds 3 Pro Blanco",
+      "price": 899900.0,
+      "list_price": null,
+      "available": true,
+      "url": "https://www.alkosto.com/audifonos-samsung-galaxy-buds3-pro-cancelacion-ruido/p/8806095658339"
+    },
+    {
+      "store": "olimpica",
+      "ean": "8806097956679",
+      "product": "Televisor Samsung 43\" Crystal UHD 4K U8500H",
+      "price": 1643214.0,
+      "list_price": 2738689.0,
+      "available": true,
+      "url": "https://www.olimpica.com/televisor-samsung-smart-tv-43-pulgadas-crystal-uhd-led-4k--un43u8500hkxzl---barra-sonido-samsung-1002411923/p"
+    },
+    {
+      "store": "jumbo",
+      "ean": "8806097978336",
+      "product": "Televisor Samsung 65\" Crystal UHD 4K U8000H",
+      "price": 2049900.0,
+      "list_price": 4169900.0,
+      "available": true,
+      "url": "https://www.jumbocolombia.com/televisor-samsung-65-pulgadas-led-uhd-4k-smart-tv-un65u8000hkxzl-3749771/p"
+    },
+    {
+      "store": "alkosto",
+      "ean": "8806097978336",
+      "product": "Televisor Samsung 65\" Crystal UHD 4K U8000H",
+      "price": 2049900.0,
+      "list_price": 3399900.0,
+      "available": true,
+      "url": "https://www.alkosto.com/tv-samsung-65-pulgadas-1651-cm-65u8000h-4k-uhd-led-crystal/p/8806097978336"
+    },
+    {
+      "store": "olimpica",
+      "ean": "8806097978336",
+      "product": "Televisor Samsung 65\" Crystal UHD 4K U8000H",
+      "price": 2183935.0,
+      "list_price": 3359900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/televisor-samsung-65-pulgadas-163cm-uhd-4k-un65u8000h/p"
+    },
+    {
+      "store": "alkosto",
+      "ean": "8806099123215",
+      "product": "Televisor Samsung 75\" Crystal UHD 4K U8500H",
+      "price": 2849900.0,
+      "list_price": 4799900.0,
+      "available": true,
+      "url": "https://www.alkosto.com/tv-samsung-75-pulgadas-1905-cm-75u8500h-4k-uhd-led-crystal/p/8806099123215"
+    },
+    {
+      "store": "olimpica",
+      "ean": "8806099123215",
+      "product": "Televisor Samsung 75\" Crystal UHD 4K U8500H",
+      "price": 2988939.0,
+      "list_price": 4899900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/televisor-samsung-75-pulgadas-189cm-uhd-4k-un75u8500h/p"
+    },
+    {
+      "store": "jumbo",
+      "ean": "8806099123215",
+      "product": "Televisor Samsung 75\" Crystal UHD 4K U8500H",
+      "price": 2849900.0,
+      "list_price": 5839900.0,
+      "available": true,
+      "url": "https://www.jumbocolombia.com/televisor-samsung-75-pulgadas-led-uhd-4k-smart-tv-un75u8500hkxzl-3749789/p"
+    },
+    {
+      "store": "alkosto",
+      "ean": "8806092127500",
+      "product": "Nevera Samsung 236 L No Frost RT22FARADS8",
+      "price": 1699900.0,
+      "list_price": 2029900.0,
+      "available": true,
+      "url": "https://www.alkosto.com/nevera-samsung-no-frost-congelador-superior-236-litros/p/8806092127500"
+    },
+    {
+      "store": "jumbo",
+      "ean": "8806092127500",
+      "product": "Nevera Samsung 236 L No Frost RT22FARADS8",
+      "price": 1699900.0,
+      "list_price": 2706900.0,
+      "available": true,
+      "url": "https://www.jumbocolombia.com/nevera-samsung-no-frost-236lt-brut-rt22farads8-gri/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "8806092127500",
+      "product": "Nevera Samsung 236 L No Frost RT22FARADS8",
+      "price": 1639900.0,
+      "list_price": 2699900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/nevera-samsung-no-frost--236-litros-rt22farads8-co-gris-1002385426/p"
+    },
+    {
+      "store": "alkosto",
+      "ean": "8806097697367",
+      "product": "Nevera Samsung 427 L Congelador Inferior RB43DG6005S9",
+      "price": 3399900.0,
+      "list_price": 6499900.0,
+      "available": true,
+      "url": "https://www.alkosto.com/nevera-samsung-no-frost-congelador-inferior-427-litros-con/p/8806097697367"
+    },
+    {
+      "store": "olimpica",
+      "ean": "8806097697367",
+      "product": "Nevera Samsung 427 L Congelador Inferior RB43DG6005S9",
+      "price": 3289754.0,
+      "list_price": 4984476.0,
+      "available": true,
+      "url": "https://www.olimpica.com/nevera-samsung-427l-gris--rb43dg6005s9co/p"
+    },
+    {
+      "store": "olimpica",
+      "ean": "10003806",
+      "product": "Lavadora Secadora Samsung Eco Bubble 11.5 Kg",
+      "price": 2129900.0,
+      "list_price": 4069900.0,
+      "available": true,
+      "url": "https://www.olimpica.com/lavadora-secadora-samsung-eco-bubble-11-5-kg-1002402748/p"
+    },
+    {
+      "store": "jumbo",
+      "ean": "8806097697367",
+      "product": "Nevera Samsung 427 L Congelador Inferior RB43DG6005S9",
+      "price": 3299900.0,
+      "list_price": 4049900.0,
+      "available": true,
+      "url": "https://www.jumbocolombia.com/nevera-samsung-congelador-inferior-427-lts-rb43dg6005s9co-gris-con-ia-402482/p"
+    },
+    {
+      "store": "jumbo",
+      "ean": "10003806",
+      "product": "Lavadora Secadora Samsung Eco Bubble 11.5 Kg",
+      "price": 2921900.0,
+      "list_price": 4177900.0,
+      "available": true,
+      "url": "https://www.jumbocolombia.com/lavadora-secadora-samsung-eco-bubble-11-5-kg-20142277/p"
+    }
+  ]
+}
