@@ -1,5 +1,7 @@
 """Controlador del tablero principal."""
 
+import os
+
 from flask import Blueprint, flash, redirect, render_template, url_for
 
 from app.controllers import scheduler, services
@@ -28,6 +30,8 @@ def index():
         records_count=PriceRepository().count(),
         recent_alerts=AlertRepository().recent(limit=5),
         scheduler=scheduler(),
+        # Texto para despliegues donde las capturas las programa otro servicio (GitHub Actions).
+        external_schedule=os.getenv("PRICETRAIL_CAPTURE_SCHEDULE"),
     )
 
 

@@ -5,7 +5,7 @@
 <section class="page-head">
   <div>
     <h1>Tablero de precios</h1>
-    <p class="muted">Precios reales de Olímpica, Panamericana, Tiendas Jumbo y Alkosto, capturados periódicamente antes del Black Friday.</p>
+    <p class="muted">Precios reales de Olímpica, Panamericana, Tiendas Jumbo y Alkosto, capturados tres veces al día desde el 19 de noviembre de 2026.</p>
   </div>
 </section>
 
@@ -25,7 +25,7 @@
   <div class="stat">
     <span class="stat__label">Próxima captura automática</span>
     <span class="stat__value stat__value--sm">
-      {% if scheduler.running and scheduler.next_run %}{{ scheduler.next_run.strftime('%d/%m %H:%M') }}{% else %}Inactiva{% endif %}
+      {% if scheduler.running and scheduler.next_run %}{{ scheduler.next_run.strftime('%d/%m %H:%M') }}{% elif external_schedule %}{{ external_schedule }}{% else %}Inactiva{% endif %}
     </span>
   </div>
 </section>

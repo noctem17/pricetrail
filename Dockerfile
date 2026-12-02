@@ -1,7 +1,9 @@
 FROM python:3.14-slim
 
 # Hora de Colombia: las capturas y las ventanas de las alertas usan la hora local.
+# Las capturas las programa GitHub Actions; el tablero lo muestra en "Próxima captura".
 ENV TZ=America/Bogota \
+    PRICETRAIL_CAPTURE_SCHEDULE="GitHub Actions · 8:00, 14:00 y 20:00" \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1
 
