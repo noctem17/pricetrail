@@ -19,7 +19,7 @@ import requests
 
 from app import create_app
 from app.notifiers import TelegramNotifier
-from app.repositories import ProductRepository
+from app.repositories import AlertRepository, ProductRepository
 from app.services.container import ServiceContainer
 from app.settings import BASE_DIR, Settings
 
@@ -41,11 +41,16 @@ def rebuild(container: ServiceContainer, settings: Settings) -> None:
 
     Se usa al desplegar (Railway, GitHub Actions), donde la base de datos no se
     guarda entre ejecuciones y los JSON del repositorio son la fuente de los datos.
+    Si la base no tiene alertas, se recalculan recorriendo el historial.
     """
     service = container.import_export()
     stores, products = service.load_catalog(SEED_FILE)
     records = service.import_captures(settings.path_for("captures_dir"))
-    print(f"Tiendas nuevas: {stores} · Productos nuevos: {products} · Precios importados: {records}")
+    alerts = 0
+    if not AlertRepository().list_all():
+        alerts = container.tracker().replay_alerts()
+    print(f"Tiendas nuevas: {stores} · Productos nuevos: {products} · "
+          f"Precios importados: {records} · Alertas recalculadas: {alerts}")
 
 
 def collect(container: ServiceContainer) -> None:

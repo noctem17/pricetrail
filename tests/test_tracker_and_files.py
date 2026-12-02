@@ -72,3 +72,35 @@ def test_catalog_json_export(catalog, tmp_path):
     data = json.loads(path.read_text(encoding="utf-8"))
     assert data["products"][0]["ean"] == "7700000000001"
     assert len(data["stores"]) == 2
+
+
+def test_replay_alerts_rebuilds_history_without_notifying(catalog, tmp_path):
+    from datetime import datetime, timedelta
+
+    from app.extensions import db
+    from app.models import AlertKind, PriceRecord
+    from app.notifiers import Notifier
+
+    class Recorder(Notifier):
+        def __init__(self):
+            self.messages = []
+
+        def send(self, title, message):
+            self.messages.append(title)
+
+    recorder = Recorder()
+    alerts = AlertService(AlertRepository(), NotificationCenter([recorder]), DiscountAnalyzer())
+    tracker = TrackerService(SourceFactory("ua"), alerts, captures_dir=tmp_path)
+    listing = catalog["listing_a"]
+    start = datetime.now() - timedelta(days=2)
+    for hours, price in ((0, 1_000_000), (6, 1_000_000), (12, 880_000)):
+        db.session.add(PriceRecord(listing=listing, price=price, available=True,
+                                   captured_at=start + timedelta(hours=hours)))
+    db.session.commit()
+
+    created = tracker.replay_alerts()
+    stored = AlertRepository().recent()
+    assert created == len(stored) > 0
+    assert {AlertKind.TARGET_REACHED, AlertKind.NEW_LOW} <= {alert.kind for alert in stored}
+    assert all(alert.created_at == start + timedelta(hours=12) for alert in stored)
+    assert recorder.messages == []

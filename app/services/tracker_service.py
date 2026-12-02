@@ -2,6 +2,7 @@
 
 import json
 import logging
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
@@ -178,6 +179,32 @@ class TrackerService:
         payload = {"captured_at": captured_at.isoformat(), "errors": summary.errors, "records": rows}
         path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         return path
+
+    # ------------------------------------------------------------ reconstrucción
+    def replay_alerts(self) -> int:
+        """Recalcula las alertas recorriendo el historial guardado en orden de fecha.
+
+        Se usa al reconstruir la base de datos desde ``data/captures`` (Railway,
+        GitHub Actions): los JSON guardan precios, no alertas. Cada precio se
+        evalúa solo con lo que se conocía en su momento y no se envía ninguna
+        notificación, porque son alertas del pasado.
+        """
+        by_listing: dict[int, list[PriceRecord]] = defaultdict(list)
+        by_product: dict[int, list[PriceRecord]] = defaultdict(list)
+        created = 0
+        for record in self.prices.all_ordered():
+            listing = record.listing
+            since = record.captured_at - timedelta(days=self.history_days)
+            previous = [r for r in by_listing[listing.id] if r.captured_at >= since]
+            observed = [r.price for r in by_product[listing.product_id] if r.captured_at >= since]
+            observed.append(record.price)
+            for alert in self.alert_service.evaluate(listing, record, previous, observed):
+                alert.created_at = record.captured_at
+                created += 1
+            by_listing[listing.id].append(record)
+            by_product[listing.product_id].append(record)
+        self.prices.commit()
+        return created
 
     # --------------------------------------------------------------- búsqueda
     def discover_listings(self, product: Product) -> list[Listing]:
