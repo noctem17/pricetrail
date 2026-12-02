@@ -2,6 +2,8 @@
 
 **Monitor de historial de precios para descubrir si un descuento es real.**
 
+**Aplicación en línea:** https://pricetrail-production.up.railway.app
+
 Durante eventos como el Black Friday muchas tiendas anuncian grandes descuentos sobre un precio "antes" que nadie puede verificar. PriceTrail consulta periódicamente los precios reales de tiendas colombianas, guarda su historial, los compara entre tiendas y avisa cuando un precio baja de verdad… o cuando el descuento anunciado está inflado.
 
 ## Objetivo
@@ -76,7 +78,7 @@ La configuración (intervalo de captura, umbrales de alertas, notificaciones) es
 
 ## Despliegue
 
-- **Capturas automáticas:** el workflow `.github/workflows/collect.yml` corre en GitHub Actions a las 8:00, 14:00 y 20:00 (hora de Colombia). Reconstruye la base de datos con `rebuild`, captura los precios y guarda el JSON en `data/captures` con un commit. Las alertas se envían a Telegram si el repositorio tiene los *secrets* `PRICETRAIL_TELEGRAM_TOKEN` y `PRICETRAIL_TELEGRAM_CHAT_ID`.
+- **Capturas automáticas:** el workflow `.github/workflows/collect.yml` corre en GitHub Actions tres veces al día, alrededor de las 8:00, 14:00 y 20:00 (hora de Colombia; GitHub puede retrasar las ejecuciones programadas). Reconstruye la base de datos con `rebuild`, captura los precios y guarda el JSON en `data/captures` con un commit. Las alertas se envían a Telegram si el repositorio tiene los *secrets* `PRICETRAIL_TELEGRAM_TOKEN` y `PRICETRAIL_TELEGRAM_CHAT_ID`.
 - **Aplicación web:** el `Dockerfile` construye la imagen que se despliega en Railway. Al arrancar ejecuta `rebuild` y sirve la aplicación con gunicorn en el puerto `PORT`. Cada captura nueva en el repositorio genera un nuevo despliegue con los datos actualizados.
 
 ```bash

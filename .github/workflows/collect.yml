@@ -2,10 +2,11 @@ name: Captura de precios
 
 on:
   schedule:
-    # 8:00, 14:00 y 20:00 en Colombia (UTC-5)
-    - cron: "0 13 * * *"
-    - cron: "0 19 * * *"
-    - cron: "0 1 * * *"
+    # 8:00, 14:00 y 20:00 en Colombia (UTC-5). Minuto 17 y no en punto: GitHub retrasa o
+    # descarta las ejecuciones programadas a la hora en punto, cuando tiene más carga.
+    - cron: "17 13 * * *"
+    - cron: "17 19 * * *"
+    - cron: "17 1 * * *"
   workflow_dispatch:
 
 permissions:
