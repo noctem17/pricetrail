@@ -18,8 +18,6 @@ concurrency:
 
 jobs:
   collect:
-    # Solo en el repositorio público, para que las copias privadas no capturen dos veces.
-    if: github.event.repository.private == false
     runs-on: ubuntu-latest
     env:
       TZ: America/Bogota
