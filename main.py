@@ -54,7 +54,14 @@ def rebuild(container: ServiceContainer, settings: Settings) -> None:
 
 
 def collect(container: ServiceContainer) -> None:
-    summary = container.tracker().capture_all()
+    # Antes de capturar, busca en las tiendas los productos que no tienen listings
+    # (productos nuevos del seed); sin listing, capture_all no les sacaría precio.
+    tracker = container.tracker()
+    for product in ProductRepository().list_all():
+        if not product.listings:
+            found = tracker.discover_listings(product)
+            print(f"Producto nuevo {product.name}: {len(found)} tiendas")
+    summary = tracker.capture_all()
     print(
         f"Precios guardados: {summary.saved} · No encontrados: {summary.not_found} · "
         f"Errores: {len(summary.errors)} · Alertas: {summary.alerts} · {summary.duration_seconds}s"
