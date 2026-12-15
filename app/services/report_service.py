@@ -1,7 +1,7 @@
 """Cálculo de resúmenes y datos de gráficas para las vistas."""
 
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from app.models import PriceRecord, Product
 from app.repositories import PriceRepository
@@ -53,12 +53,15 @@ class ProductSummary:
 
 
 class ReportService:
-    def __init__(self, analyzer: DiscountAnalyzer, prices: PriceRepository | None = None):
+    def __init__(self, analyzer: DiscountAnalyzer, prices: PriceRepository | None = None, stale_after_hours: float = 24):
         self.analyzer = analyzer
         self.prices = prices or PriceRepository()
+        # Tolerancia antes de considerar viejo el último precio de una tienda.
+        self.stale_after = timedelta(hours=stale_after_hours)
 
     def summarize(self, product: Product, start: datetime | None = None, end: datetime | None = None) -> ProductSummary:
         history = self.prices.history(product.id, start, end)
+        newest = history[-1].captured_at if history else None
         observed = [record.price for record in history]
         # Los precios de productos agotados no se pueden pagar: no cuentan como mínimo.
         buyable = [record for record in history if record.available]
@@ -67,6 +70,10 @@ class ReportService:
         for listing in product.listings:
             records = [r for r in history if r.listing_id == listing.id]
             latest = records[-1] if records else None
+            # Oferta fantasma: la tienda dejó de aparecer en las capturas, así que su
+            # último precio es viejo y no se puede mostrar como si fuera de hoy.
+            if latest and newest - latest.captured_at > self.stale_after:
+                continue
             offers.append(StoreOffer(
                 store_name=listing.store.name,
                 store_slug=listing.store.slug,
