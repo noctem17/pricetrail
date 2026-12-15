@@ -54,7 +54,10 @@ def rebuild(container: ServiceContainer, settings: Settings) -> None:
 
 
 def collect(container: ServiceContainer) -> None:
-    summary = container.tracker().capture_all()
+    tracker = container.tracker()
+    for product, found in tracker.discover_new_products():
+        print(f"Producto nuevo {product.name}: {len(found)} tiendas")
+    summary = tracker.capture_all()
     print(
         f"Precios guardados: {summary.saved} · No encontrados: {summary.not_found} · "
         f"Errores: {len(summary.errors)} · Alertas: {summary.alerts} · {summary.duration_seconds}s"

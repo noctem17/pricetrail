@@ -9,7 +9,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from app.models import Listing, PriceRecord, Product
-from app.repositories import ListingRepository, PriceRepository, StoreRepository
+from app.repositories import ListingRepository, PriceRepository, ProductRepository, StoreRepository
 from app.services.alert_service import AlertService
 from app.sources import ListingRef, PriceQuote, PriceSourceError, SourceFactory
 
@@ -64,6 +64,7 @@ class TrackerService:
         stores: StoreRepository | None = None,
         listings: ListingRepository | None = None,
         prices: PriceRepository | None = None,
+        products: ProductRepository | None = None,
     ):
         self.factory = factory
         self.alert_service = alert_service
@@ -73,6 +74,7 @@ class TrackerService:
         self.stores = stores or StoreRepository()
         self.listings = listings or ListingRepository()
         self.prices = prices or PriceRepository()
+        self.products = products or ProductRepository()
 
     # ------------------------------------------------------------------ captura
     def capture_all(self, write_snapshot: bool = True) -> CaptureSummary:
@@ -207,6 +209,20 @@ class TrackerService:
         return created
 
     # --------------------------------------------------------------- búsqueda
+    def discover_new_products(self) -> list[tuple[Product, list[Listing]]]:
+        """Busca en las tiendas los productos que todavía no tienen ofertas.
+
+        Son los productos recién agregados al seed: sin ofertas (listings),
+        ``capture_all`` no los consultaría y nunca recibirían precio. Solo se
+        buscan los que no tienen ninguna, para no repetir consultas a las
+        tiendas en cada captura.
+        """
+        results = []
+        for product in self.products.list_all():
+            if not product.listings:
+                results.append((product, self.discover_listings(product)))
+        return results
+
     def discover_listings(self, product: Product) -> list[Listing]:
         """Busca el producto por EAN en las tiendas que lo permiten y crea sus ofertas."""
         if not product.ean:

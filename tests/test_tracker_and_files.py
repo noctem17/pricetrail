@@ -104,3 +104,20 @@ def test_replay_alerts_rebuilds_history_without_notifying(catalog, tmp_path):
     assert {AlertKind.TARGET_REACHED, AlertKind.NEW_LOW} <= {alert.kind for alert in stored}
     assert all(alert.created_at == start + timedelta(hours=12) for alert in stored)
     assert recorder.messages == []
+
+
+def test_discover_new_products_only_searches_products_without_listings(catalog, tmp_path, monkeypatch):
+    from app.extensions import db
+    from app.models import Product
+
+    new_product = Product(name="Producto nuevo del seed", ean="7700000000002")
+    db.session.add(new_product)
+    db.session.commit()
+
+    tracker = make_tracker(tmp_path)
+    searched = []
+    monkeypatch.setattr(tracker, "discover_listings", lambda product: searched.append(product) or [])
+
+    results = tracker.discover_new_products()
+    assert searched == [new_product]  # el producto del catálogo ya tiene ofertas: no se busca
+    assert results == [(new_product, [])]
